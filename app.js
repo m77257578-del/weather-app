@@ -96,7 +96,8 @@ const MESSAGES = {
     searchConnectionFailed: "تعذر الاتصال بخدمة البحث. تحقق من الإنترنت وحاول مجددًا.",
     searchFailed: "تعذر البحث عن المكان.", myLocation: "موقعي ({latitude}, {longitude})",
     approximateLocation: "تم تحميل الطقس من موقع تقريبي بدقة ±{accuracy} كم. فعّل خدمات الموقع الدقيقة في جهازك لتحسين النتيجة.",
-    geolocationUnsupported: "تحديد الموقع غير مدعوم في هذا المتصفح.", locating: "جارٍ تحديد موقعك واسمه...",
+    geolocationUnsupported: "تحديد الموقع غير مدعوم في هذا المتصفح.", locating: "جارٍ تحديد موقعك بدقة...",
+    refiningLocation: "جارٍ تحسين دقة موقعك الحالي...",
     locationDenied: "لم يتم السماح بالوصول إلى الموقع. يمكنك البحث عن مدينتك بدلًا من ذلك.",
     locationTimeout: "استغرق تحديد الموقع وقتًا طويلًا. حاول مرة أخرى.",
     locationFailed: "تعذر تحديد موقعك. تحقق من إعدادات الموقع وحاول مجددًا.",
@@ -204,7 +205,8 @@ const MESSAGES = {
     searchConnectionFailed: "Could not connect to search. Check your internet connection and try again.",
     searchFailed: "Could not search for this place.", myLocation: "My location ({latitude}, {longitude})",
     approximateLocation: "Weather loaded for an approximate location (±{accuracy} km). Enable precise location services on your device for better accuracy.",
-    geolocationUnsupported: "Location is not supported in this browser.", locating: "Finding your location...",
+    geolocationUnsupported: "Location is not supported in this browser.", locating: "Finding your exact location...",
+    refiningLocation: "Refining your exact location...",
     locationDenied: "Location access was denied. You can search for your place instead.",
     locationTimeout: "Location lookup took too long. Please try again.",
     locationFailed: "Could not determine your location. Check your location settings and try again.",
@@ -321,6 +323,11 @@ let activeForecastDetail = null;
 let activeTemperatureMetric = "mean";
 let lastNominatimRequestAt = 0;
 let nominatimRequestQueue = Promise.resolve();
+let latestWeatherRequestId = 0;
+let activeWeatherController = null;
+let activeLocationRequestId = 0;
+let activeLocationWatchId = null;
+let activeLocationTimerId = null;
 const reverseLocationCache = new Map();
 const placeSearchCache = new Map();
 
@@ -1145,8 +1152,8 @@ function readSnapshot() {
   }
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url);
+async function fetchJson(url, signal) {
+  const response = await fetch(url, signal ? { signal } : undefined);
   if (!response.ok) throw new Error(t("weatherHttpError", { status: response.status }));
   return response.json();
 }
@@ -1173,7 +1180,7 @@ function requestNominatim(url, errorLabel) {
 }
 
 async function reverseGeocode(latitude, longitude) {
-  const cacheKey = `${currentLanguage}:${latitude.toFixed(2)},${longitude.toFixed(2)}`;
+  const cacheKey = `${currentLanguage}:${latitude.toFixed(4)},${longitude.toFixed(4)}`;
   if (reverseLocationCache.has(cacheKey)) return reverseLocationCache.get(cacheKey);
 
   const url = new URL("https://nominatim.openstreetmap.org/reverse");
@@ -1181,7 +1188,7 @@ async function reverseGeocode(latitude, longitude) {
     format: "jsonv2",
     lat: latitude,
     lon: longitude,
-    zoom: "14",
+    zoom: "16",
     addressdetails: "1",
     "accept-language": currentLanguage,
   });
@@ -1191,11 +1198,11 @@ async function reverseGeocode(latitude, longitude) {
   const address = result.address || {};
   const locality = address.neighbourhood
     || address.quarter
-    || address.city_district
     || address.suburb
-    || address.city
-    || address.town
     || address.village
+    || address.town
+    || address.city_district
+    || address.city
     || address.municipality
     || address.hamlet
     || address.county
@@ -1213,7 +1220,24 @@ function snapshotMatchesLocation(snapshot, location) {
     && Math.abs(snapshot.location.longitude - location.longitude) <= 0.01;
 }
 
-async function loadWeather(location, locationNameUnavailable = false) {
+function cancelPendingWeatherRequest() {
+  latestWeatherRequestId += 1;
+  if (activeWeatherController) {
+    activeWeatherController.abort();
+    activeWeatherController = null;
+  }
+}
+
+async function loadWeather(location, locationNameUnavailable = false, fromGeolocation = false) {
+  if (!fromGeolocation) {
+    activeLocationRequestId += 1;
+    stopLocationWatch();
+  }
+  cancelPendingWeatherRequest();
+  const requestId = latestWeatherRequestId;
+  const controller = new AbortController();
+  activeWeatherController = controller;
+
   setStatus(
     locationNameUnavailable ? t("weatherLoadingCoordinates") : t("weatherLoadingCity", { name: location.name }),
   );
@@ -1242,9 +1266,11 @@ async function loadWeather(location, locationNameUnavailable = false) {
 
   try {
     const [weather, airResult] = await Promise.all([
-      fetchJson(forecastUrl),
-      fetchJson(airUrl).then((air) => ({ air }), (error) => ({ error })),
+      fetchJson(forecastUrl, controller.signal),
+      fetchJson(airUrl, controller.signal).then((air) => ({ air }), (error) => ({ error })),
     ]);
+
+    if (requestId !== latestWeatherRequestId) return;
 
     if (!weather.current || !weather.hourly || !weather.daily) {
       throw new Error(t("weatherIncomplete"));
@@ -1273,6 +1299,9 @@ async function loadWeather(location, locationNameUnavailable = false) {
       warnings.length ? "error" : "success",
     );
   } catch (error) {
+    if (requestId !== latestWeatherRequestId || (error instanceof DOMException && error.name === "AbortError")) {
+      return;
+    }
     console.error("Could not load weather data.", error);
     const saved = readSnapshot();
     if (saved && snapshotMatchesLocation(saved, location)) {
@@ -1287,6 +1316,10 @@ async function loadWeather(location, locationNameUnavailable = false) {
             : error instanceof Error ? error.message : t("weatherLoadFailed"),
         "error",
       );
+    }
+  } finally {
+    if (activeWeatherController === controller) {
+      activeWeatherController = null;
     }
   }
 }
@@ -1349,7 +1382,18 @@ async function searchCities(query) {
   }
 }
 
-async function loadCurrentLocation(coords) {
+function stopLocationWatch() {
+  if (activeLocationWatchId !== null && "geolocation" in navigator) {
+    navigator.geolocation.clearWatch(activeLocationWatchId);
+    activeLocationWatchId = null;
+  }
+  if (activeLocationTimerId !== null) {
+    clearTimeout(activeLocationTimerId);
+    activeLocationTimerId = null;
+  }
+}
+
+async function loadCurrentLocation(coords, locationRequestId = activeLocationRequestId) {
   let name = null;
   try {
     name = await reverseGeocode(coords.latitude, coords.longitude);
@@ -1357,18 +1401,21 @@ async function loadCurrentLocation(coords) {
     console.error("Could not resolve the current location name.", error);
   }
 
+  if (locationRequestId !== activeLocationRequestId) return;
+
   const locationNameUnavailable = !name;
   const location = {
     name: name || t("myLocation", {
-      latitude: coords.latitude.toFixed(2),
-      longitude: coords.longitude.toFixed(2),
+      latitude: coords.latitude.toFixed(4),
+      longitude: coords.longitude.toFixed(4),
     }),
     latitude: coords.latitude,
     longitude: coords.longitude,
   };
-  await loadWeather(location, locationNameUnavailable);
-  if (Number.isFinite(coords.accuracy) && coords.accuracy > 5000) {
-    const accuracyInKilometers = Math.round(coords.accuracy / 1000);
+  await loadWeather(location, locationNameUnavailable, true);
+  if (locationRequestId !== activeLocationRequestId) return;
+  if (Number.isFinite(coords.accuracy) && coords.accuracy > 2000) {
+    const accuracyInKilometers = Math.max(1, Math.round(coords.accuracy / 1000));
     setStatus(
       t("approximateLocation", { accuracy: accuracyInKilometers }),
     );
@@ -1381,10 +1428,55 @@ function useCurrentLocation() {
     return;
   }
 
+  stopLocationWatch();
+  cancelPendingWeatherRequest();
+  const requestId = ++activeLocationRequestId;
   setStatus(t("locating"));
-  navigator.geolocation.getCurrentPosition(
-    ({ coords }) => loadCurrentLocation(coords),
+
+  const DESIRED_ACCURACY_METERS = 150;
+  const REFINEMENT_WINDOW_MS = 7000;
+  let bestCoords = null;
+  let settled = false;
+
+  const settle = (coords) => {
+    if (settled || requestId !== activeLocationRequestId) return;
+    settled = true;
+    stopLocationWatch();
+    loadCurrentLocation(coords, requestId);
+  };
+
+  activeLocationWatchId = navigator.geolocation.watchPosition(
+    ({ coords }) => {
+      if (settled || requestId !== activeLocationRequestId) return;
+      const accuracy = Number.isFinite(coords.accuracy) ? coords.accuracy : Infinity;
+      const bestAccuracy = bestCoords && Number.isFinite(bestCoords.accuracy)
+        ? bestCoords.accuracy
+        : Infinity;
+
+      if (!bestCoords || accuracy < bestAccuracy) {
+        bestCoords = coords;
+      }
+
+      if (accuracy <= DESIRED_ACCURACY_METERS) {
+        settle(bestCoords);
+        return;
+      }
+
+      if (activeLocationTimerId === null) {
+        setStatus(t("refiningLocation"));
+        activeLocationTimerId = setTimeout(() => {
+          if (bestCoords) settle(bestCoords);
+        }, REFINEMENT_WINDOW_MS);
+      }
+    },
     (error) => {
+      if (settled || requestId !== activeLocationRequestId) return;
+      if (bestCoords && error.code === error.TIMEOUT) {
+        settle(bestCoords);
+        return;
+      }
+      settled = true;
+      stopLocationWatch();
       const message = error.code === error.PERMISSION_DENIED
         ? t("locationDenied")
         : error.code === error.TIMEOUT
