@@ -65,7 +65,34 @@
               </g>
             </svg>
           </button>
-          <button class="unit-button" id="unit-button" type="button" aria-label="تغيير وحدة الحرارة" data-i18n-aria="unitAria">°م <span>⌄</span></button>
+          <div class="unit-control">
+            <button class="unit-button" id="unit-button" type="button" aria-expanded="false" aria-controls="unit-panel" aria-label="تغيير وحدة الحرارة" data-i18n-aria="unitAria">°م <span>⌄</span></button>
+            <div class="unit-panel" id="unit-panel" hidden>
+              <div class="unit-group">
+                <span class="unit-group-label" data-i18n="unitTempLabel">الحرارة</span>
+                <div class="unit-options" role="group">
+                  <button type="button" data-unit-temp="c" class="is-active" data-i18n="celsiusSymbol">°م</button>
+                  <button type="button" data-unit-temp="f" data-i18n="fahrenheitSymbol">°ف</button>
+                </div>
+              </div>
+              <div class="unit-group">
+                <span class="unit-group-label" data-i18n="unitWindLabel">الرياح</span>
+                <div class="unit-options" role="group">
+                  <button type="button" data-unit-wind="kmh" class="is-active" data-i18n="windKm">كم/س</button>
+                  <button type="button" data-unit-wind="ms" data-i18n="windMs">م/ث</button>
+                  <button type="button" data-unit-wind="mph" data-i18n="windMile">ميل/س</button>
+                  <button type="button" data-unit-wind="kn" data-i18n="windKnots">عقدة</button>
+                </div>
+              </div>
+              <div class="unit-group">
+                <span class="unit-group-label" data-i18n="unitPressureLabel">الضغط</span>
+                <div class="unit-options" role="group">
+                  <button type="button" data-unit-pressure="hpa" class="is-active">hPa</button>
+                  <button type="button" data-unit-pressure="inhg">inHg</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -118,6 +145,14 @@
 
         <p class="status-message" id="status-message" role="status" aria-live="polite" data-i18n="loadingWeather">جارٍ تحميل الطقس...</p>
 
+        <nav class="section-nav" id="section-nav" aria-label="التنقل السريع" data-i18n-aria="quickNavAria">
+          <a href="#weather-card" data-i18n="navNow">الآن</a>
+          <a href="#radar-section" data-i18n="navRadar">الرادار</a>
+          <a href="#chart-section" data-i18n="navChart">المنحنى</a>
+          <a href="#hourly-section" data-i18n="navHourly">بالساعة</a>
+          <a href="#daily-section" data-i18n="navDaily">14 يومًا</a>
+        </nav>
+
         <section class="weather-alert" id="weather-alert" aria-live="polite" hidden>
           <span class="alert-badge" id="alert-badge">⚠</span>
           <div class="alert-body">
@@ -134,11 +169,12 @@
               <div>
                 <p class="weather-label" id="weather-description" data-i18n="weatherLabel">حالة الطقس</p>
                 <h2 id="weather-location" data-i18n="weatherPlaceholder">الطقس في مدينتك</h2>
-                <p class="updated-at" id="updated-at" data-i18n="waitingWeather">بانتظار بيانات الطقس</p>
+                <p class="updated-at"><span id="updated-at" data-i18n="waitingWeather">بانتظار بيانات الطقس</span><span id="local-time" hidden></span></p>
                 <p class="location-coords" id="location-coords" hidden></p>
                 <span class="accuracy-pill" id="location-accuracy-pill" hidden></span>
               </div>
               <div class="weather-actions">
+                <button class="refresh-weather" id="refresh-weather" type="button" aria-label="تحديث الطقس الآن" title="تحديث الطقس الآن" data-i18n-aria="refreshAria" data-i18n-title="refreshAria">↻</button>
                 <button class="share-weather" id="share-weather" type="button" aria-label="مشاركة حالة الطقس" title="مشاركة حالة الطقس" data-i18n-aria="shareAria" data-i18n-title="shareAria" disabled>↗</button>
                 <button class="favorite-current" id="favorite-current" type="button" aria-label="أضف المدينة للمفضلة" title="أضف المدينة للمفضلة" data-i18n-aria="favoriteAdd" data-i18n-title="favoriteAddTitle" disabled>☆</button>
               </div>
@@ -391,7 +427,7 @@
           </div>
         </section>
 
-        <section class="forecast-section radar-section" aria-labelledby="radar-title">
+        <section class="forecast-section radar-section" id="radar-section" aria-labelledby="radar-title">
           <div class="section-heading radar-heading-bar">
             <div>
               <p class="eyebrow" data-i18n="radarEyebrow">خريطة حية للأمطار والسحب</p>
@@ -467,7 +503,7 @@
           </div>
         </section>
 
-        <section class="forecast-section chart-section" aria-labelledby="chart-title">
+        <section class="forecast-section chart-section" id="chart-section" aria-labelledby="chart-title">
           <div class="section-heading chart-header">
             <div>
               <p class="eyebrow" data-i18n="weatherTrends">اتجاهات الطقس</p>
@@ -488,20 +524,31 @@
           </div>
         </section>
 
-        <section class="forecast-section" aria-labelledby="hourly-title">
-          <div class="section-heading">
+        <section class="forecast-section" id="hourly-section" aria-labelledby="hourly-title">
+          <div class="section-heading hourly-heading-bar">
             <div>
               <p class="eyebrow" data-i18n="hourlyEyebrow">الساعات القادمة</p>
               <h2 id="hourly-title" data-i18n="hourlyTitle">توقعات اليوم</h2>
             </div>
-            <span class="section-note" data-i18n="next24h">على مدار 24 ساعة</span>
+            <div class="hourly-controls">
+              <div class="hourly-day-tabs" id="hourly-day-tabs" role="group" aria-label="اختر اليوم" data-i18n-aria="chooseDayScope">
+                <button type="button" class="is-active" data-hourly-day="next24" data-i18n="scopeNext24">24 ساعة</button>
+                <button type="button" data-hourly-day="0" data-i18n="today">اليوم</button>
+                <button type="button" data-hourly-day="1" data-i18n="tomorrow">غدًا</button>
+                <button type="button" data-hourly-day="2" id="hourly-day-2">--</button>
+              </div>
+              <div class="hourly-arrows" aria-label="تحريك الساعات" data-i18n-aria="scrollHoursAria">
+                <button type="button" id="hourly-prev" aria-label="الساعات السابقة" data-i18n-aria="prevHours">‹</button>
+                <button type="button" id="hourly-next" aria-label="الساعات التالية" data-i18n-aria="nextHoursAria">›</button>
+              </div>
+            </div>
           </div>
           <div class="hourly-track" id="hourly-list" aria-live="polite">
             <p class="empty-state" data-i18n="hourlyEmpty">ستظهر التوقعات هنا بعد تحميل البيانات.</p>
           </div>
         </section>
 
-        <section class="forecast-section week-section" aria-labelledby="daily-title">
+        <section class="forecast-section week-section" id="daily-section" aria-labelledby="daily-title">
           <div class="section-heading">
             <div>
               <p class="eyebrow" data-i18n="weeklyPlan">خطط لأسبوعك</p>
@@ -536,6 +583,7 @@
             <p class="metric-caption" id="metric-caption" data-i18n="expectedTemperature">درجة الحرارة المتوقعة</p>
             <p class="metric-reading"><strong id="detail-temperature">--</strong><span id="detail-unit">°م</span></p>
             <div class="detail-facts" id="detail-facts"></div>
+            <button type="button" class="dialog-view-hours" id="dialog-view-hours" data-i18n="viewDayHours" hidden>عرض توقعات هذا اليوم بالساعة</button>
           </div>
         </dialog>
       </main>
