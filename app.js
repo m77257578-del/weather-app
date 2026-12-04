@@ -17,10 +17,10 @@ const MESSAGES = {
     appInstalled: "تم تثبيت الطقس حولك بنجاح.",
     pageEyebrow: "نظرة سريعة على يومك", pageTitle: "كيف يبدو الطقس؟", introCopy: "ابحث عن مدينة أو اعرف حالة الطقس في موقعك الحالي.",
     searchSection: "البحث عن مدينة", searchLabel: "ابحث عن مدينة", searchPlaceholder: "ابحث عن مدينة أو عنوان أو قرية...",
-    searchButton: "بحث", searchResults: "نتائج البحث", locationButton: "استخدم موقعي",
-    locationHint: "سيستخدم المتصفح موقعك عند الضغط على الزر. فعّلي خدمات الموقع في الجهاز لتحسين الدقة.",
+    searchButton: "بحث", clearSearch: "مسح البحث", searchResults: "نتائج البحث", locationButton: "استخدم موقعي",
+    locationHint: "سيستخدم المتصفح موقعك عند الضغط على الزر. فعّل خدمات الموقع في الجهاز لتحسين الدقة.",
     favoritesTitle: "مدنك المفضلة", favoritesHint: "وصول سريع للطقس", compareButton: "قارن الطقس",
-    compareDisabledTitle: "أضيفي مدينتين على الأقل للمقارنة", compareEnabledTitle: "اعرضي الطقس الحالي في مدنك المفضلة",
+    compareDisabledTitle: "أضف مدينتين على الأقل للمقارنة", compareEnabledTitle: "اعرض الطقس الحالي في مدنك المفضلة",
     comparisonTitle: "مقارنة الطقس الآن", loadingWeather: "جارٍ تحميل الطقس...", weatherLabel: "حالة الطقس",
     weatherPlaceholder: "الطقس في مدينتك", waitingWeather: "بانتظار بيانات الطقس", shareAria: "مشاركة حالة الطقس",
     favoriteAdd: "أضف المدينة للمفضلة", favoriteRemove: "إزالة المدينة من المفضلة",
@@ -47,9 +47,9 @@ const MESSAGES = {
     good: "جيد", moderate: "متوسط", sensitiveUnhealthy: "غير صحي للحساسين", unhealthy: "غير صحي",
     veryUnhealthy: "سيئ جدًا", hazardous: "خطير", low: "منخفض", high: "مرتفع", veryHigh: "مرتفع جدًا", severe: "شديد",
     savedFavoritesRead: "تعذر استعادة المدن المفضلة المحفوظة.", savedFavoritesWrite: "تعذر حفظ المدن المفضلة على هذا الجهاز.",
-    compareAtLeastTwo: "أضيفي مدينتين على الأقل للمقارنة", compareWeatherNow: "اعرضي الطقس الحالي في مدنك المفضلة",
+    compareAtLeastTwo: "أضف مدينتين على الأقل للمقارنة", compareWeatherNow: "اعرض الطقس الحالي في مدنك المفضلة",
     updatedAt: "آخر تحديث {time}", removeFavorite: "إزالة {name} من المفضلة", weatherFor: "عرض الطقس في {name}",
-    comparisonNeedTwo: "أضيفي مدينتين على الأقل إلى المفضلة للمقارنة.", comparing: "جارٍ المقارنة...",
+    comparisonNeedTwo: "أضف مدينتين على الأقل إلى المفضلة للمقارنة.", comparing: "جارٍ المقارنة...",
     loadingSavedCities: "جارٍ تحميل الطقس في المدن المحفوظة...", incompleteComparison: "استجابة مقارنة المدن غير مكتملة.",
     comparisonUnavailable: "تعذر الاتصال بخدمة الطقس لمقارنة المدن.", comparisonFailed: "تعذرت مقارنة المدن.",
     comparisonUpdated: "تم تحديث مقارنة المدن المفضلة.", feelsShort: "محسوسة {temperature}{unit}",
@@ -75,7 +75,7 @@ const MESSAGES = {
     noRainExpected: "لا توجد أمطار مرجحة خلال الساعات الأربع والعشرين القادمة.",
     rainNotExpected: "غير متوقع", outingUnavailable: "لا تتوفر ساعات كافية لاقتراح فترة مناسبة.",
     outingComfortable: "هذه الفترة تجمع بين مطر أقل وحرارة ورياح ألطف.",
-    outingBestAvailable: "هذه أفضل فترة متاحة نسبيًا؛ راجعي الظروف المعروضة قبل الخروج.",
+    outingBestAvailable: "هذه أفضل فترة متاحة نسبيًا؛ راجع الظروف المعروضة قبل الخروج.",
     outingDuration: "{day} · {time} لمدة 3 ساعات", shareText: "{description} في {name}: {temperature}{unit}، والمحسوسة {feels}{unit}.",
     shareTitle: "الطقس في {name}", shareUnsupported: "المشاركة غير مدعومة في هذا المتصفح.",
     shareCopied: "تم نسخ حالة الطقس والرابط للمشاركة.", shareFailed: "تعذرت مشاركة حالة الطقس. حاول مرة أخرى.",
@@ -92,10 +92,18 @@ const MESSAGES = {
     weatherConnectionFailed: "تعذر الاتصال بخدمة الطقس. تحقق من اتصال الإنترنت وحاول مجددًا.",
     weatherLoadFailed: "تعذر تحميل بيانات الطقس.", searchingPlaces: "جارٍ البحث عن المكان والعنوان...",
     placeSearchError: "تعذر البحث في خريطة OpenStreetMap", invalidPlaceResponse: "استجابة البحث عن الأماكن غير صحيحة.",
-    noPlacesFound: "لم نعثر على هذا المكان. جرّبي اسمًا آخر أو أضيفي المنطقة القريبة.",
-    choosePlace: "اختر المكان المطابق من النتائج.", searchTimeout: "استغرق البحث وقتًا طويلًا. حاول مرة أخرى.",
+    noPlacesFound: "لم نعثر على هذا المكان. جرّب اسمًا آخر أو أضف المنطقة القريبة.",
+    choosePlace: "اختر المكان المطابق من النتائج.",
+    searchResultsCount: "{count} نتائج مطابقة — اضغط على المكان لعرض الطقس",
+    searchTimeout: "استغرق البحث وقتًا طويلًا. حاول مرة أخرى.",
+    placeKindCity: "مدينة",
+    placeKindVillage: "قرية / بلدة",
+    placeKindDistrict: "حي / منطقة",
+    placeKindRegion: "محافظة / دولة",
+    placeKindLandmark: "معلم / عنوان",
+    placeKindCoords: "إحداثيات",
     searchConnectionFailed: "تعذر الاتصال بخدمة البحث. تحقق من الإنترنت وحاول مجددًا.",
-    searchFailed: "تعذر البحث عن المكان.", myLocation: "موقعي ({latitude}, {longitude})",
+    searchFailed: "تعذر البحث عن المكان.", myLocation: "خط عرض {latitude}° · خط طول {longitude}°",
     approximateLocation: "تم تحميل الطقس من موقع تقريبي بدقة ±{accuracy} كم. فعّل خدمات الموقع الدقيقة في جهازك لتحسين النتيجة.",
     geolocationUnsupported: "تحديد الموقع غير مدعوم في هذا المتصفح.", locating: "جارٍ تحديد موقعك بدقة...",
     refiningLocation: "جارٍ تحسين دقة موقعك الحالي...",
@@ -115,8 +123,13 @@ const MESSAGES = {
     radarEyebrow: "خريطة حية للأمطار والسحب", radarTitle: "خريطة ورادار الطقس التفاعلية",
     radarLayerGroup: "طبقة الخريطة", radarLayerRain: "الأمطار", radarLayerClouds: "السحب",
     mapStyleGroup: "شكل الخريطة", mapStyleStreet: "خريطة", mapStyleSat: "أقمار صناعية",
-    loadSpotWeather: "عرض الطقس الكامل هنا",
-    radarTapHint: "اضغط على أي مكان في الخريطة لمعاينة طقسه، أو اسحب للتنقل وكبّر بالعجلة.",
+    pickLocationBtn: "📍 حدّد موقعي من الخريطة",
+    confirmPickedLocation: "اعتماد الموقع",
+    cancelPick: "إلغاء",
+    pickResolving: "جارٍ تحديد اسم النقطة...",
+    expandMap: "توسيع الخريطة", collapseMap: "تصغير حجم الخريطة",
+    loadSpotWeather: "اعتماد كموقعي وعرض الطقس",
+    radarTapHint: "قرّب وباعد بإصبعين للتكبير، اسحب للتنقل، أو حدّد موقعك بنفسك على الخريطة.",
     rainMinutelyTitle: "توقعات المطر خلال الساعتين القادمتين (كل 15 دقيقة)",
     accuracyHigh: "دقة GPS عالية ±{meters} م",
     accuracyMedium: "دقة الموقع ±{meters} م",
@@ -179,7 +192,7 @@ const MESSAGES = {
     introCopy: "Search for a place or check the weather at your current location.",
     searchSection: "Search for a place", searchLabel: "Search for a place",
     searchPlaceholder: "Search for a city, address, village, or landmark...",
-    searchButton: "Search", searchResults: "Search results", locationButton: "Use my location",
+    searchButton: "Search", clearSearch: "Clear search", searchResults: "Search results", locationButton: "Use my location",
     locationHint: "Your browser will use your location when you press the button. Enable device location services for better accuracy.",
     favoritesTitle: "Favorite places", favoritesHint: "Quick access to local weather", compareButton: "Compare weather",
     compareDisabledTitle: "Add at least two places to compare", compareEnabledTitle: "Compare current weather in your favorite places",
@@ -262,9 +275,17 @@ const MESSAGES = {
     weatherLoadFailed: "Could not load weather data.", searchingPlaces: "Searching for places and addresses...",
     placeSearchError: "Could not search OpenStreetMap", invalidPlaceResponse: "The place search returned an invalid response.",
     noPlacesFound: "No matching places found. Try another name or add a nearby area.",
-    choosePlace: "Choose the matching place from the results.", searchTimeout: "Search took too long. Please try again.",
+    choosePlace: "Choose the matching place from the results.",
+    searchResultsCount: "{count} matching places — choose one to view weather",
+    searchTimeout: "Search took too long. Please try again.",
+    placeKindCity: "City",
+    placeKindVillage: "Town / Village",
+    placeKindDistrict: "District / Area",
+    placeKindRegion: "Region / Country",
+    placeKindLandmark: "Place / Address",
+    placeKindCoords: "Coordinates",
     searchConnectionFailed: "Could not connect to search. Check your internet connection and try again.",
-    searchFailed: "Could not search for this place.", myLocation: "My location ({latitude}, {longitude})",
+    searchFailed: "Could not search for this place.", myLocation: "Lat {latitude}° · Lon {longitude}°",
     approximateLocation: "Weather loaded for an approximate location (±{accuracy} km). Enable precise location services on your device for better accuracy.",
     geolocationUnsupported: "Location is not supported in this browser.", locating: "Finding your exact location...",
     refiningLocation: "Refining your exact location...",
@@ -283,9 +304,14 @@ const MESSAGES = {
     aqiEyebrow: "Atmospheric breakdown", aqiTitle: "Air Quality Details", euAqi: "EU AQI",
     radarEyebrow: "Live precipitation & cloud map", radarTitle: "Interactive Weather Map & Radar",
     radarLayerGroup: "Map layer", radarLayerRain: "Rain", radarLayerClouds: "Clouds",
-    mapStyleGroup: "Map style", mapStyleStreet: "Street", mapStyleSat: "Satellite",
-    loadSpotWeather: "Load full weather here",
-    radarTapHint: "Tap anywhere on the map to inspect local weather, drag to pan, or scroll to zoom.",
+    mapStyleGroup: "Map style", mapStyleStreet: "Map", mapStyleSat: "Satellite",
+    pickLocationBtn: "📍 Pick location on map",
+    confirmPickedLocation: "Confirm location",
+    cancelPick: "Cancel",
+    pickResolving: "Finding place name...",
+    expandMap: "Expand map", collapseMap: "Exit expanded map",
+    loadSpotWeather: "Set as my location",
+    radarTapHint: "Pinch with two fingers to zoom, drag to pan, or pick your exact spot on the map.",
     rainMinutelyTitle: "Precipitation over the next 2 hours (15-min intervals)",
     accuracyHigh: "High GPS accuracy ±{meters} m",
     accuracyMedium: "Location accuracy ±{meters} m",
@@ -384,6 +410,7 @@ function displayLocationName(location) {
 const elements = {
   searchForm: document.querySelector("#search-form"),
   searchInput: document.querySelector("#city-search"),
+  searchClear: document.querySelector("#search-clear"),
   searchResults: document.querySelector("#search-results"),
   favoritesPanel: document.querySelector("#favorites-panel"),
   favoriteList: document.querySelector("#favorite-list"),
@@ -412,6 +439,7 @@ const elements = {
   temperatureUnit: document.querySelector("#temperature-unit"),
   feelsLike: document.querySelector("#feels-like"),
   yesterdayDelta: document.querySelector("#yesterday-delta"),
+  locationCoords: document.querySelector("#location-coords"),
   locationAccuracyPill: document.querySelector("#location-accuracy-pill"),
   humidity: document.querySelector("#humidity"),
   wind: document.querySelector("#wind"),
@@ -448,13 +476,16 @@ const elements = {
   aqiO3: document.querySelector("#aqi-o3"),
   aqiNo2: document.querySelector("#aqi-no2"),
   aqiEu: document.querySelector("#aqi-eu"),
+  radarShell: document.querySelector("#radar-shell"),
   radarViewport: document.querySelector("#radar-viewport"),
   radarStage: document.querySelector("#radar-stage"),
   radarTilesBase: document.querySelector("#radar-tiles-base"),
   radarTilesOverlay: document.querySelector("#radar-tiles-overlay"),
+  radarTilesLabels: document.querySelector("#radar-tiles-labels"),
   radarAccuracyRing: document.querySelector("#radar-accuracy-ring"),
   radarPin: document.querySelector("#radar-pin"),
   radarInspectPin: document.querySelector("#radar-inspect-pin"),
+  radarCrosshair: document.querySelector("#radar-crosshair"),
   radarHud: document.querySelector("#radar-hud"),
   hudWindArrow: document.querySelector("#hud-wind-arrow"),
   hudInfo: document.querySelector("#hud-info"),
@@ -465,9 +496,17 @@ const elements = {
   inspectCoords: document.querySelector("#inspect-coords"),
   inspectWeather: document.querySelector("#inspect-weather"),
   inspectLoadBtn: document.querySelector("#inspect-load-btn"),
+  radarPickBtn: document.querySelector("#radar-pick-btn"),
+  radarPickBar: document.querySelector("#radar-pick-bar"),
+  pickSpotName: document.querySelector("#pick-spot-name"),
+  pickSpotCoords: document.querySelector("#pick-spot-coords"),
+  pickConfirmBtn: document.querySelector("#pick-confirm-btn"),
+  pickCancelBtn: document.querySelector("#pick-cancel-btn"),
+  radarLegend: document.querySelector("#radar-legend"),
   radarZoomIn: document.querySelector("#radar-zoom-in"),
   radarZoomOut: document.querySelector("#radar-zoom-out"),
   radarRecenter: document.querySelector("#radar-recenter"),
+  radarExpand: document.querySelector("#radar-expand"),
   radarPlay: document.querySelector("#radar-play"),
   radarScrubber: document.querySelector("#radar-scrubber"),
   radarTime: document.querySelector("#radar-time"),
@@ -526,11 +565,21 @@ let mapStyle = "osm";
 let radarLayerType = "radar";
 let radarFrameIndex = 0;
 let radarPlayTimer = null;
+const MIN_MAP_ZOOM = 3;
+const MAX_MAP_ZOOM = 21;
 let radarState = { lat: 30.0444, lon: 31.2357, centerLat: 30.0444, centerLon: 31.2357, zoom: 8 };
 let lastRadarLocationKey = "";
 let inspectSpot = null;
 let inspectRequestSeq = 0;
+let isPickMode = false;
+let pickedLocationName = null;
+let pickLookupSeq = 0;
+let pickLookupTimer = null;
 let searchDebounceTimer = null;
+let activeSearchSeq = 0;
+let activeSearchAbortController = null;
+let renderedSearchResults = [];
+let activeSearchResultIndex = -1;
 const reverseLocationCache = new Map();
 const placeSearchCache = new Map();
 
@@ -558,6 +607,9 @@ function applyLanguage(notify = true) {
   applyTheme();
   elements.unitButton.firstChild.textContent = `${temperatureUnit()} `;
   elements.searchResults.replaceChildren();
+  renderedSearchResults = [];
+  activeSearchResultIndex = -1;
+  elements.searchInput.removeAttribute("aria-activedescendant");
   renderFavorites();
   if (currentSnapshot) renderWeather(currentSnapshot, !navigator.onLine);
   if (currentFavoriteComparison) {
@@ -574,6 +626,7 @@ function applyTheme() {
   elements.themeButton.setAttribute("aria-label", t(isDark ? "themeSwitchLight" : "themeSwitchDark"));
   elements.themeButton.title = t(isDark ? "themeSwitchLight" : "themeSwitchDark");
   elements.themeColorMeta.content = isDark ? "#101b3b" : "#f4f7fc";
+  if (currentSnapshot) renderRadarTiles();
 }
 
 const WEATHER_CODES = {
@@ -1704,91 +1757,125 @@ async function inspectMapPoint(lat, lon) {
   }
 }
 
+function updateMapHud() {
+  if (!currentSnapshot) return;
+  const { current } = currentSnapshot.weather;
+  const unit = temperatureUnit();
+  const windDeg = Number.isFinite(current.wind_direction_10m) ? current.wind_direction_10m : 0;
+  elements.hudWindArrow.style.transform = `rotate(${Math.round(windDeg)}deg)`;
+  elements.hudInfo.textContent = `${toTemperature(current.temperature_2m)}${unit.replace("°", "")} · ${formatWind(current.wind_speed_10m)} · ${radarState.zoom}×`;
+}
+
+function makeMapTileImg(src, left, top, size = 256, fadeIn = true) {
+  const img = document.createElement("img");
+  img.alt = "";
+  img.loading = "eager";
+  img.style.left = `${left}px`;
+  img.style.top = `${top}px`;
+  if (size !== 256) {
+    img.style.width = `${size}px`;
+    img.style.height = `${size}px`;
+  }
+  if (fadeIn) {
+    img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
+    img.addEventListener("error", () => img.classList.add("is-loaded"), { once: true });
+  }
+  img.src = src;
+  if (fadeIn && img.complete) img.classList.add("is-loaded");
+  return img;
+}
+
+function renderTileLayerGrid(originX, originY, width, height, zoom, maxNativeZoom, buildUrl, fadeIn) {
+  const frag = document.createDocumentFragment();
+  const tileZoom = Math.min(maxNativeZoom, zoom);
+  const scaleFactor = 2 ** (zoom - tileZoom);
+  const tilePx = 256 * scaleFactor;
+  const maxTile = 2 ** tileZoom;
+  const minTx = Math.floor(originX / tilePx);
+  const maxTx = Math.floor((originX + width) / tilePx);
+  const minTy = Math.max(0, Math.floor(originY / tilePx));
+  const maxTy = Math.min(maxTile - 1, Math.floor((originY + height) / tilePx));
+
+  for (let ty = minTy; ty <= maxTy; ty += 1) {
+    for (let tx = minTx; tx <= maxTx; tx += 1) {
+      const wrappedTx = ((tx % maxTile) + maxTile) % maxTile;
+      const src = buildUrl(tileZoom, wrappedTx, ty);
+      if (src) {
+        frag.append(makeMapTileImg(src, tx * tilePx - originX, ty * tilePx - originY, tilePx, fadeIn));
+      }
+    }
+  }
+  return frag;
+}
+
 function renderRadarTiles() {
   const viewport = elements.radarViewport;
   viewport.dataset.mapStyle = mapStyle;
+  elements.radarStage.style.transformOrigin = "0 0";
   elements.radarStage.style.transform = "translate3d(0px, 0px, 0)";
   elements.radarPin.style.transform = "";
   elements.radarAccuracyRing.style.transform = "";
   elements.radarInspectPin.style.transform = "";
 
   const width = viewport.clientWidth || 640;
-  const height = viewport.clientHeight || 360;
+  const height = viewport.clientHeight || 430;
   const { centerLat, centerLon, lat, lon, zoom } = radarState;
   const centerPx = latLonToWorldPixel(centerLat, centerLon, zoom);
   const originX = centerPx.x - width / 2;
   const originY = centerPx.y - height / 2;
 
-  const maxTile = 2 ** zoom;
-  const minTx = Math.floor(originX / 256);
-  const maxTx = Math.floor((originX + width) / 256);
-  const minTy = Math.max(0, Math.floor(originY / 256));
-  const maxTy = Math.min(maxTile - 1, Math.floor((originY + height) / 256));
+  const isDarkTheme = currentTheme === "dark";
+  const cartoBaseStyle = isDarkTheme ? "dark_nolabels" : "rastertiles/voyager_nolabels";
+  const cartoLabelStyle = mapStyle === "satellite" || isDarkTheme ? "dark_only_labels" : "rastertiles/voyager_only_labels";
 
-  const baseFrag = document.createDocumentFragment();
-  for (let ty = minTy; ty <= maxTy; ty += 1) {
-    for (let tx = minTx; tx <= maxTx; tx += 1) {
-      const wrappedTx = ((tx % maxTile) + maxTile) % maxTile;
-      const left = tx * 256 - originX;
-      const top = ty * 256 - originY;
+  const baseMaxZoom = mapStyle === "satellite" ? 18 : 20;
+  elements.radarTilesBase.replaceChildren(
+    renderTileLayerGrid(originX, originY, width, height, zoom, baseMaxZoom, (tz, tx, ty) => {
+      if (mapStyle === "satellite") {
+        return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tz}/${ty}/${tx}`;
+      }
+      const sub = ["a", "b", "c", "d"][(tx + ty) & 3];
+      return `https://${sub}.basemaps.cartocdn.com/${cartoBaseStyle}/${tz}/${tx}/${ty}@2x.png`;
+    }, true),
+  );
 
-      const baseImg = document.createElement("img");
-      baseImg.src = mapStyle === "satellite"
-        ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${ty}/${wrappedTx}`
-        : `https://tile.openstreetmap.org/${zoom}/${wrappedTx}/${ty}.png`;
-      baseImg.alt = "";
-      baseImg.loading = "lazy";
-      baseImg.style.left = `${left}px`;
-      baseImg.style.top = `${top}px`;
-      baseFrag.append(baseImg);
-    }
-  }
-  elements.radarTilesBase.replaceChildren(baseFrag);
+  elements.radarTilesLabels.replaceChildren(
+    renderTileLayerGrid(originX, originY, width, height, zoom, 20, (tz, tx, ty) => {
+      const sub = ["a", "b", "c", "d"][(tx + ty) & 3];
+      return `https://${sub}.basemaps.cartocdn.com/${cartoLabelStyle}/${tz}/${tx}/${ty}@2x.png`;
+    }, true),
+  );
 
-  const overlayFrag = document.createDocumentFragment();
   const frames = radarLayerType === "satellite"
     ? (radarData?.satellite?.infrared || [])
     : (radarData?.radar?.past || []);
   const activeFrame = frames[radarFrameIndex];
 
   if (radarData?.host && activeFrame?.path) {
-    const overlayZoom = Math.min(10, zoom);
-    const scaleFactor = 2 ** (zoom - overlayZoom);
-    const tilePx = 256 * scaleFactor;
-    const maxOTile = 2 ** overlayZoom;
-    const minOtx = Math.floor(originX / tilePx);
-    const maxOtx = Math.floor((originX + width) / tilePx);
-    const minOty = Math.max(0, Math.floor(originY / tilePx));
-    const maxOty = Math.min(maxOTile - 1, Math.floor((originY + height) / tilePx));
     const scheme = radarLayerType === "satellite" ? "0/0_0" : "2/1_1";
-
-    for (let oty = minOty; oty <= maxOty; oty += 1) {
-      for (let otx = minOtx; otx <= maxOtx; otx += 1) {
-        const wrappedOtx = ((otx % maxOTile) + maxOTile) % maxOTile;
-        const overImg = document.createElement("img");
-        overImg.src = `${radarData.host}${activeFrame.path}/256/${overlayZoom}/${wrappedOtx}/${oty}/${scheme}.png`;
-        overImg.alt = "";
-        overImg.style.left = `${otx * tilePx - originX}px`;
-        overImg.style.top = `${oty * tilePx - originY}px`;
-        overImg.style.width = `${tilePx}px`;
-        overImg.style.height = `${tilePx}px`;
-        overlayFrag.append(overImg);
-      }
-    }
+    elements.radarTilesOverlay.replaceChildren(
+      renderTileLayerGrid(originX, originY, width, height, zoom, 10, (tz, tx, ty) => (
+        `${radarData.host}${activeFrame.path}/256/${tz}/${tx}/${ty}/${scheme}.png`
+      ), false),
+    );
+  } else {
+    elements.radarTilesOverlay.replaceChildren();
   }
-  elements.radarTilesOverlay.replaceChildren(overlayFrag);
 
   const pinPx = latLonToWorldPixel(lat, lon, zoom);
   const pinLeft = pinPx.x - originX;
   const pinTop = pinPx.y - originY;
   elements.radarPin.style.left = `${pinLeft}px`;
   elements.radarPin.style.top = `${pinTop}px`;
+  elements.radarZoomIn.disabled = zoom >= MAX_MAP_ZOOM;
+  elements.radarZoomOut.disabled = zoom <= MIN_MAP_ZOOM;
+  updateMapHud();
 
   const accuracy = currentSnapshot?.location?.accuracy;
   if (Number.isFinite(accuracy) && accuracy > 0) {
     const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / (2 ** zoom);
     const diameterPx = (accuracy * 2) / metersPerPx;
-    if (diameterPx >= 18 && diameterPx <= 640) {
+    if (diameterPx >= 18 && diameterPx <= 1400) {
       elements.radarAccuracyRing.hidden = false;
       elements.radarAccuracyRing.style.left = `${pinLeft}px`;
       elements.radarAccuracyRing.style.top = `${pinTop}px`;
@@ -1801,7 +1888,7 @@ function renderRadarTiles() {
     elements.radarAccuracyRing.hidden = true;
   }
 
-  if (inspectSpot) {
+  if (inspectSpot && !isPickMode) {
     const inspectPx = latLonToWorldPixel(inspectSpot.lat, inspectSpot.lon, zoom);
     elements.radarInspectPin.hidden = false;
     elements.radarInspectPin.style.left = `${inspectPx.x - originX}px`;
@@ -1967,6 +2054,15 @@ function renderWeather(snapshot, offline = false) {
   elements.updatedAt.textContent = offline
     ? t("lastUpdated", { time: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(snapshot.savedAt)) })
     : t("lastUpdated", { time: formatHour(current.time) });
+  if (Number.isFinite(snapshot.location.latitude) && Number.isFinite(snapshot.location.longitude)) {
+    elements.locationCoords.hidden = false;
+    elements.locationCoords.textContent = t("myLocation", {
+      latitude: snapshot.location.latitude.toFixed(5),
+      longitude: snapshot.location.longitude.toFixed(5),
+    });
+  } else {
+    elements.locationCoords.hidden = true;
+  }
   elements.offlineNote.textContent = offline ? t("offlineSaved") : t("offlineAuto");
   updateFavoriteButton();
   elements.shareWeather.disabled = false;
@@ -2042,13 +2138,28 @@ async function fetchJson(url, signal) {
   return response.json();
 }
 
-function requestNominatim(url, errorLabel) {
+function requestNominatim(url, errorLabel, externalSignal = null) {
   const request = nominatimRequestQueue.then(async () => {
-    const delay = Math.max(1000 - (Date.now() - lastNominatimRequestAt), 0);
-    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    if (externalSignal?.aborted) {
+      throw new DOMException("Aborted", "AbortError");
+    }
+    const delay = Math.max(950 - (Date.now() - lastNominatimRequestAt), 0);
+    if (delay) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, delay);
+        if (externalSignal) {
+          externalSignal.addEventListener("abort", () => {
+            clearTimeout(timer);
+            reject(new DOMException("Aborted", "AbortError"));
+          }, { once: true });
+        }
+      });
+    }
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
+    const onAbort = () => controller.abort();
+    if (externalSignal) externalSignal.addEventListener("abort", onAbort, { once: true });
     try {
       lastNominatimRequestAt = Date.now();
       const response = await fetch(url, { signal: controller.signal });
@@ -2056,6 +2167,7 @@ function requestNominatim(url, errorLabel) {
       return response.json();
     } finally {
       clearTimeout(timeout);
+      if (externalSignal) externalSignal.removeEventListener("abort", onAbort);
     }
   });
 
@@ -2064,7 +2176,7 @@ function requestNominatim(url, errorLabel) {
 }
 
 async function reverseGeocode(latitude, longitude) {
-  const cacheKey = `${currentLanguage}:${latitude.toFixed(4)},${longitude.toFixed(4)}`;
+  const cacheKey = `${currentLanguage}:${latitude.toFixed(5)},${longitude.toFixed(5)}`;
   if (reverseLocationCache.has(cacheKey)) return reverseLocationCache.get(cacheKey);
 
   const url = new URL("https://nominatim.openstreetmap.org/reverse");
@@ -2078,24 +2190,49 @@ async function reverseGeocode(latitude, longitude) {
   });
 
   const result = await requestNominatim(url, t("reverseLookupError"));
+  if (result.error) {
+    reverseLocationCache.set(cacheKey, null);
+    return null;
+  }
 
   const address = result.address || {};
-  const locality = address.neighbourhood
+  const poi = address.amenity
+    || address.building
+    || address.shop
+    || address.tourism
+    || address.leisure
+    || address.historic
+    || address.office
+    || (result.name && result.name !== address.road ? result.name : "");
+  const street = [address.house_number, address.road || address.pedestrian || address.footway].filter(Boolean).join(" ");
+  const district = address.neighbourhood
     || address.quarter
+    || address.residential
     || address.suburb
     || address.village
-    || address.town
+    || address.hamlet
+    || address.isolated_dwelling
+    || address.allotments
+    || address.locality;
+  const city = address.town
     || address.city_district
     || address.city
     || address.municipality
-    || address.hamlet
-    || address.road
     || address.county
     || address.state_district;
   const region = address.state || address.province || address.region;
-  const name = [...new Set([locality, region, address.country].filter(Boolean))]
-    .join(currentLanguage === "en" ? ", " : "، ");
-  const resolvedName = name || null;
+
+  const rawParts = [poi, street, district, city, region, address.country].filter(Boolean);
+  const uniqueParts = [];
+  for (const part of rawParts) {
+    const norm = part.trim();
+    if (!norm) continue;
+    if (!uniqueParts.some((existing) => existing === norm || existing.includes(norm))) {
+      uniqueParts.push(norm);
+    }
+  }
+
+  const resolvedName = uniqueParts.slice(0, 4).join(currentLanguage === "en" ? ", " : "، ") || null;
   reverseLocationCache.set(cacheKey, resolvedName);
   return resolvedName;
 }
@@ -2127,6 +2264,9 @@ async function loadWeather(location, locationNameUnavailable = false, fromGeoloc
     locationNameUnavailable ? t("weatherLoadingCoordinates") : t("weatherLoadingCity", { name: location.name }),
   );
   elements.searchResults.replaceChildren();
+  renderedSearchResults = [];
+  activeSearchResultIndex = -1;
+  elements.searchInput.removeAttribute("aria-activedescendant");
   elements.favoriteCurrent.disabled = true;
 
   const forecastUrl = new URL("https://api.open-meteo.com/v1/forecast");
@@ -2216,62 +2356,481 @@ async function loadWeather(location, locationNameUnavailable = false, fromGeoloc
   }
 }
 
-async function searchCities(query) {
-  setStatus(t("searchingPlaces"));
-  elements.searchResults.replaceChildren();
-  const cacheKey = `${currentLanguage}:${query.normalize("NFC").trim().toLocaleLowerCase()}`;
+function normalizeSearchText(text) {
+  return String(text || "")
+    .normalize("NFKC")
+    .toLocaleLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/[،,]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-  try {
-    let places = placeSearchCache.get(cacheKey);
-    if (!places) {
-      const url = new URL("https://nominatim.openstreetmap.org/search");
-      url.search = new URLSearchParams({
-        q: query,
-        format: "jsonv2",
-        addressdetails: "1",
-        limit: "6",
-        "accept-language": currentLanguage,
-      });
-      places = await requestNominatim(url, t("placeSearchError"));
-      if (!Array.isArray(places)) throw new Error(t("invalidPlaceResponse"));
-      placeSearchCache.set(cacheKey, places);
+function buildArabicVariant(query) {
+  if (!/[\u0600-\u06FF]/.test(query)) return null;
+  const variant = query
+    .trim()
+    .split(/\s+/)
+    .map((word) => {
+      if (word.length > 2 && word.endsWith("ه") && !word.endsWith("الله")) {
+        return `${word.slice(0, -1)}ة`;
+      }
+      return word;
+    })
+    .join(" ");
+  return variant !== query.trim() ? variant : null;
+}
+
+function parseCoordinateQuery(query) {
+  const match = query.trim().match(/^([-+]?\d+(?:\.\d+)?)\s*[,،\s]\s*([-+]?\d+(?:\.\d+)?)$/);
+  if (!match) return null;
+  const latitude = Number(match[1]);
+  const longitude = Number(match[2]);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
+  return { latitude, longitude };
+}
+
+function classifyPlaceKind(category, type) {
+  const cat = String(category || "").toLowerCase();
+  const val = String(type || "").toLowerCase();
+  if (cat === "coords") {
+    return { icon: "🎯", kindKey: "placeKindCoords", boost: 80 };
+  }
+  if (
+    val === "country" || val === "state" || val === "province" || val === "region"
+    || val === "pcli" || val === "adm1" || val === "adm2"
+  ) {
+    return { icon: "🌍", kindKey: "placeKindRegion", boost: 28 };
+  }
+  if (
+    val === "city" || val === "municipality" || val === "pplc" || val === "ppla"
+    || val === "ppla2" || val === "ppl"
+    || (cat === "boundary" && val === "administrative")
+  ) {
+    return { icon: "🏙️", kindKey: "placeKindCity", boost: 48 };
+  }
+  if (val === "town" || val === "village" || val === "hamlet" || val === "ppla3" || val === "ppla4") {
+    return { icon: "🏘️", kindKey: "placeKindVillage", boost: 34 };
+  }
+  if (
+    val === "suburb" || val === "quarter" || val === "neighbourhood"
+    || val === "city_district" || val === "district" || val === "locality" || val === "residential"
+  ) {
+    return { icon: "🏘️", kindKey: "placeKindDistrict", boost: 30 };
+  }
+  return { icon: "📍", kindKey: "placeKindLandmark", boost: 16 };
+}
+
+function formatSubtitleParts(parts, excludeName = "") {
+  const seen = new Set();
+  const normExclude = normalizeSearchText(excludeName);
+  const out = [];
+  for (const part of parts) {
+    const clean = String(part || "").trim();
+    if (!clean) continue;
+    const norm = normalizeSearchText(clean);
+    if (!norm || norm === normExclude || seen.has(norm)) continue;
+    seen.add(norm);
+    out.push(clean);
+  }
+  return out.slice(0, 3).join(currentLanguage === "en" ? ", " : "، ");
+}
+
+async function fetchOpenMeteoPlaces(query, signal) {
+  const fetchList = async (nameQuery) => {
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({
+      name: nameQuery,
+      count: "8",
+      language: currentLanguage,
+      format: "json",
+    });
+    const data = await fetchJson(url, signal);
+    return Array.isArray(data?.results) ? data.results : [];
+  };
+
+  let results = await fetchList(query);
+  if (results.length === 0) {
+    const variant = buildArabicVariant(query);
+    if (variant) results = await fetchList(variant);
+  }
+
+  return results
+    .filter((item) => item?.name && Number.isFinite(Number(item.latitude)) && Number.isFinite(Number(item.longitude)))
+    .map((item) => {
+      const kind = classifyPlaceKind("place", item.feature_code);
+      const subtitle = formatSubtitleParts([item.admin2, item.admin1, item.country], item.name);
+      const fullLabel = subtitle ? `${item.name}${currentLanguage === "en" ? ", " : "، "}${subtitle}` : item.name;
+      return {
+        name: item.name,
+        subtitle,
+        fullLabel,
+        latitude: Number(item.latitude),
+        longitude: Number(item.longitude),
+        icon: kind.icon,
+        kindKey: kind.kindKey,
+        boost: kind.boost,
+        population: Number(item.population) || 0,
+        importance: 0,
+        sourceWeight: 4,
+      };
+    });
+}
+
+async function fetchPhotonPlaces(query, signal) {
+  const url = new URL("https://photon.komoot.io/api/");
+  const params = new URLSearchParams({
+    q: query,
+    limit: "8",
+  });
+  if (currentLanguage === "en") params.set("lang", "en");
+  url.search = params;
+
+  const data = await fetchJson(url, signal);
+  const features = Array.isArray(data?.features) ? data.features : [];
+  return features
+    .filter((feature) => {
+      const coords = feature?.geometry?.coordinates;
+      return Array.isArray(coords)
+        && Number.isFinite(Number(coords[0]))
+        && Number.isFinite(Number(coords[1]))
+        && (feature.properties?.name || feature.properties?.city || feature.properties?.street);
+    })
+    .map((feature) => {
+      const props = feature.properties;
+      const [lon, lat] = feature.geometry.coordinates;
+      const primary = props.name
+        || [props.housenumber, props.street].filter(Boolean).join(" ")
+        || props.city
+        || props.state
+        || props.country;
+      const kind = classifyPlaceKind(props.osm_key, props.osm_value || props.type);
+      const subtitle = formatSubtitleParts([props.district, props.city, props.state, props.country], primary);
+      const fullLabel = subtitle ? `${primary}${currentLanguage === "en" ? ", " : "، "}${subtitle}` : primary;
+      return {
+        name: primary,
+        subtitle,
+        fullLabel,
+        latitude: Number(lat),
+        longitude: Number(lon),
+        icon: kind.icon,
+        kindKey: kind.kindKey,
+        boost: kind.boost,
+        population: 0,
+        importance: 0,
+        sourceWeight: 1,
+      };
+    });
+}
+
+async function fetchNominatimPlaces(query, signal) {
+  const url = new URL("https://nominatim.openstreetmap.org/search");
+  url.search = new URLSearchParams({
+    q: query,
+    format: "jsonv2",
+    addressdetails: "1",
+    limit: "8",
+    "accept-language": currentLanguage,
+  });
+  const places = await requestNominatim(url, t("placeSearchError"), signal);
+  if (!Array.isArray(places)) return [];
+  return places
+    .filter((place) => place?.display_name && Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lon)))
+    .map((place) => {
+      const addr = place.address || {};
+      const parts = place.display_name.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+      const primary = place.name || parts[0] || place.display_name;
+      const subtitle = formatSubtitleParts([
+        addr.city_district || addr.suburb || addr.neighbourhood,
+        addr.city || addr.town || addr.village || addr.county,
+        addr.state || addr.region,
+        addr.country,
+        ...parts.slice(1, 3),
+      ], primary);
+      const fullLabel = subtitle ? `${primary}${currentLanguage === "en" ? ", " : "، "}${subtitle}` : primary;
+      const kind = classifyPlaceKind(place.category, place.type);
+      return {
+        name: primary,
+        subtitle,
+        fullLabel,
+        latitude: Number(place.lat),
+        longitude: Number(place.lon),
+        icon: kind.icon,
+        kindKey: kind.kindKey,
+        boost: kind.boost,
+        population: 0,
+        importance: Number(place.importance) || 0,
+        sourceWeight: 3,
+      };
+    });
+}
+
+function scoreSearchCandidate(item, queryNorm, queryTokens) {
+  const nameNorm = normalizeSearchText(item.name);
+  const fullNorm = normalizeSearchText(item.fullLabel);
+  let score = item.boost + item.sourceWeight;
+
+  if (nameNorm === queryNorm) {
+    score += 120;
+  } else if (nameNorm.startsWith(queryNorm)) {
+    score += 68;
+  } else if (nameNorm.includes(queryNorm)) {
+    score += 36;
+  } else if (fullNorm.includes(queryNorm)) {
+    score += 20;
+  }
+
+  for (const token of queryTokens) {
+    if (token.length >= 2 && fullNorm.includes(token)) score += 14;
+  }
+
+  if (item.population > 0) {
+    score += Math.min(38, Math.log10(Math.max(10, item.population)) * 5.2);
+  }
+  if (item.importance > 0) {
+    score += item.importance * 38;
+  }
+
+  return score;
+}
+
+function mergeAndRankPlaces(candidates, query) {
+  const queryNorm = normalizeSearchText(query);
+  const queryTokens = queryNorm.split(" ").filter(Boolean);
+  const scored = candidates
+    .map((item) => ({ ...item, score: scoreSearchCandidate(item, queryNorm, queryTokens) }))
+    .sort((a, b) => b.score - a.score);
+
+  const unique = [];
+  for (const item of scored) {
+    const itemNorm = normalizeSearchText(item.name);
+    const duplicate = unique.find((existing) => {
+      const sameSpot = Math.abs(existing.latitude - item.latitude) < 0.045
+        && Math.abs(existing.longitude - item.longitude) < 0.045;
+      if (!sameSpot) return false;
+      const existingNorm = normalizeSearchText(existing.name);
+      return existingNorm === itemNorm
+        || existingNorm.includes(itemNorm)
+        || itemNorm.includes(existingNorm);
+    });
+    if (!duplicate) {
+      unique.push(item);
+    }
+    if (unique.length >= 8) break;
+  }
+  return unique;
+}
+
+function syncActiveSearchHighlight() {
+  const optionButtons = [...elements.searchResults.querySelectorAll(".search-result")];
+  optionButtons.forEach((btn, idx) => {
+    const active = idx === activeSearchResultIndex;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+    if (active) {
+      btn.scrollIntoView({ block: "nearest" });
+      elements.searchInput.setAttribute("aria-activedescendant", btn.id);
+    }
+  });
+  if (activeSearchResultIndex < 0 || !optionButtons[activeSearchResultIndex]) {
+    elements.searchInput.removeAttribute("aria-activedescendant");
+  }
+}
+
+function selectSearchPlace(place) {
+  elements.searchInput.value = place.fullLabel;
+  elements.searchClear.hidden = !place.fullLabel;
+  elements.searchResults.replaceChildren();
+  renderedSearchResults = [];
+  activeSearchResultIndex = -1;
+  elements.searchInput.removeAttribute("aria-activedescendant");
+  loadWeather({
+    name: place.fullLabel,
+    latitude: place.latitude,
+    longitude: place.longitude,
+  });
+}
+
+function renderSearchResultsList(results, query, autoHighlightFirst = false) {
+  renderedSearchResults = results;
+  activeSearchResultIndex = autoHighlightFirst && results.length > 0 ? 0 : -1;
+
+  elements.searchResults.replaceChildren(...results.map((place, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = `search-result-${index}`;
+    button.className = "search-result";
+    button.setAttribute("role", "option");
+    button.setAttribute("aria-selected", "false");
+    button.setAttribute("aria-label", t("weatherFor", { name: place.fullLabel }));
+    button.title = place.fullLabel;
+
+    const icon = document.createElement("span");
+    icon.className = "search-result-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = place.icon;
+
+    const text = document.createElement("span");
+    text.className = "search-result-text";
+    const title = document.createElement("span");
+    title.className = "search-result-title";
+    title.textContent = place.name;
+    text.append(title);
+
+    if (place.subtitle) {
+      const meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = place.subtitle;
+      text.append(meta);
     }
 
-    const results = places.filter((place) => (
-      place.display_name
-      && Number.isFinite(Number(place.lat))
-      && Number.isFinite(Number(place.lon))
-    ));
-    if (results.length === 0) {
-      setStatus(t("noPlacesFound"), "error");
+    const kind = document.createElement("span");
+    kind.className = "search-result-kind";
+    kind.textContent = t(place.kindKey);
+
+    button.append(icon, text, kind);
+    button.addEventListener("click", () => selectSearchPlace(place));
+    return button;
+  }));
+
+  syncActiveSearchHighlight();
+  setStatus(
+    results.length > 1 ? t("searchResultsCount", { count: results.length }) : t("choosePlace"),
+    "success",
+  );
+}
+
+async function searchCities(rawQuery, { fromSubmit = false } = {}) {
+  const query = rawQuery.trim();
+  if (!query) return;
+
+  if (activeSearchAbortController) {
+    activeSearchAbortController.abort();
+  }
+  const controller = new AbortController();
+  activeSearchAbortController = controller;
+  const searchSeq = ++activeSearchSeq;
+
+  const coordTarget = parseCoordinateQuery(query);
+  if (coordTarget) {
+    const coordLabel = t("myLocation", {
+      latitude: coordTarget.latitude.toFixed(5),
+      longitude: coordTarget.longitude.toFixed(5),
+    });
+    const kind = classifyPlaceKind("coords", "coords");
+    const item = {
+      name: coordLabel,
+      subtitle: "",
+      fullLabel: coordLabel,
+      latitude: coordTarget.latitude,
+      longitude: coordTarget.longitude,
+      icon: kind.icon,
+      kindKey: kind.kindKey,
+      boost: kind.boost,
+      population: 0,
+      importance: 1,
+      sourceWeight: 5,
+    };
+    if (fromSubmit) {
+      let resolved = null;
+      try {
+        resolved = await reverseGeocode(coordTarget.latitude, coordTarget.longitude);
+      } catch {
+        // Fallback to coordinate label
+      }
+      if (searchSeq !== activeSearchSeq) return;
+      selectSearchPlace({ ...item, fullLabel: resolved || coordLabel, name: resolved || coordLabel });
       return;
     }
-
-    elements.searchResults.replaceChildren(...results.map((place) => {
-      const button = document.createElement("button");
-      const label = place.display_name;
-      button.type = "button";
-      button.className = "search-result";
-      button.setAttribute("role", "option");
-      button.setAttribute("aria-label", t("weatherFor", { name: label }));
-      button.title = label;
-      button.textContent = label;
-      button.addEventListener("click", () => {
-        elements.searchInput.value = label;
-        loadWeather({ name: label, latitude: Number(place.lat), longitude: Number(place.lon) });
-      });
-      return button;
-    }));
-    setStatus(t("choosePlace"), "success");
-  } catch (error) {
-    console.error("Could not search OpenStreetMap places.", error);
-    const message = error instanceof DOMException && error.name === "AbortError"
-      ? t("searchTimeout")
-      : error instanceof TypeError
-        ? t("searchConnectionFailed")
-        : error instanceof Error ? error.message : t("searchFailed");
-    setStatus(message, "error");
+    renderSearchResultsList([item], query, false);
+    return;
   }
+
+  const cacheKey = `${currentLanguage}:${normalizeSearchText(query)}`;
+  const cached = placeSearchCache.get(cacheKey);
+  if (cached && cached.length > 0) {
+    if (fromSubmit && cached.length === 1) {
+      selectSearchPlace(cached[0]);
+      return;
+    }
+    renderSearchResultsList(cached, query, fromSubmit);
+    return;
+  }
+
+  setStatus(t("searchingPlaces"));
+  if (fromSubmit) {
+    elements.searchResults.replaceChildren();
+    renderedSearchResults = [];
+  }
+
+  const fastSettled = await Promise.allSettled([
+    fetchOpenMeteoPlaces(query, controller.signal),
+    fetchPhotonPlaces(query, controller.signal),
+  ]);
+  if (searchSeq !== activeSearchSeq || controller.signal.aborted) return;
+
+  let combined = [];
+  let hadFastError = null;
+  for (const outcome of fastSettled) {
+    if (outcome.status === "fulfilled") {
+      combined.push(...outcome.value);
+    } else if (outcome.reason?.name !== "AbortError") {
+      hadFastError = outcome.reason;
+    }
+  }
+
+  let ranked = mergeAndRankPlaces(combined, query);
+  if (ranked.length > 0) {
+    renderSearchResultsList(ranked, query, fromSubmit);
+  }
+
+  const topScore = ranked[0]?.score || 0;
+  const needsNominatim = fromSubmit || ranked.length < 3 || topScore < 130;
+  if (needsNominatim) {
+    try {
+      const nominatimResults = await fetchNominatimPlaces(query, controller.signal);
+      if (searchSeq !== activeSearchSeq || controller.signal.aborted) return;
+      if (nominatimResults.length > 0) {
+        combined.push(...nominatimResults);
+        ranked = mergeAndRankPlaces(combined, query);
+      }
+    } catch (error) {
+      if (error?.name === "AbortError" || searchSeq !== activeSearchSeq) return;
+      if (ranked.length === 0) hadFastError = error;
+    }
+  }
+
+  if (searchSeq !== activeSearchSeq || controller.signal.aborted) return;
+
+  if (ranked.length === 0) {
+    elements.searchResults.replaceChildren();
+    renderedSearchResults = [];
+    activeSearchResultIndex = -1;
+    if (hadFastError) {
+      const message = hadFastError instanceof DOMException && hadFastError.name === "AbortError"
+        ? t("searchTimeout")
+        : hadFastError instanceof TypeError
+          ? t("searchConnectionFailed")
+          : hadFastError instanceof Error ? hadFastError.message : t("searchFailed");
+      setStatus(message, "error");
+    } else {
+      setStatus(t("noPlacesFound"), "error");
+    }
+    return;
+  }
+
+  placeSearchCache.set(cacheKey, ranked);
+  if (fromSubmit && ranked.length === 1) {
+    selectSearchPlace(ranked[0]);
+    return;
+  }
+  renderSearchResultsList(ranked, query, fromSubmit);
 }
 
 function stopLocationWatch() {
@@ -2298,8 +2857,8 @@ async function loadCurrentLocation(coords, locationRequestId = activeLocationReq
   const locationNameUnavailable = !name;
   const location = {
     name: name || t("myLocation", {
-      latitude: coords.latitude.toFixed(4),
-      longitude: coords.longitude.toFixed(4),
+      latitude: coords.latitude.toFixed(5),
+      longitude: coords.longitude.toFixed(5),
     }),
     latitude: coords.latitude,
     longitude: coords.longitude,
@@ -2390,29 +2949,153 @@ elements.searchForm.addEventListener("submit", (event) => {
     clearTimeout(searchDebounceTimer);
     searchDebounceTimer = null;
   }
+  if (activeSearchResultIndex >= 0 && renderedSearchResults[activeSearchResultIndex]) {
+    selectSearchPlace(renderedSearchResults[activeSearchResultIndex]);
+    return;
+  }
   const query = elements.searchInput.value.trim();
-  if (query) searchCities(query);
+  if (query) searchCities(query, { fromSubmit: true });
 });
 
 elements.searchInput.addEventListener("input", () => {
   if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
-  const query = elements.searchInput.value.trim();
+  const rawValue = elements.searchInput.value;
+  elements.searchClear.hidden = !rawValue;
+  const query = rawValue.trim();
   if (!query) {
+    if (activeSearchAbortController) activeSearchAbortController.abort();
+    activeSearchSeq += 1;
     elements.searchResults.replaceChildren();
+    renderedSearchResults = [];
+    activeSearchResultIndex = -1;
     return;
   }
-  if (query.length < 3) return;
+  if (query.length < 2) return;
   searchDebounceTimer = setTimeout(() => {
     searchDebounceTimer = null;
-    searchCities(query);
-  }, 500);
+    searchCities(query, { fromSubmit: false });
+  }, 240);
+});
+
+elements.searchInput.addEventListener("focus", () => {
+  const query = elements.searchInput.value.trim();
+  if (query.length >= 2 && elements.searchResults.children.length === 0) {
+    const cacheKey = `${currentLanguage}:${normalizeSearchText(query)}`;
+    const cached = placeSearchCache.get(cacheKey);
+    if (cached && cached.length > 0) {
+      renderSearchResultsList(cached, query, false);
+    }
+  }
+});
+
+elements.searchInput.addEventListener("keydown", (event) => {
+  if (renderedSearchResults.length === 0) return;
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    activeSearchResultIndex = (activeSearchResultIndex + 1) % renderedSearchResults.length;
+    syncActiveSearchHighlight();
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    activeSearchResultIndex = activeSearchResultIndex <= 0
+      ? renderedSearchResults.length - 1
+      : activeSearchResultIndex - 1;
+    syncActiveSearchHighlight();
+  } else if (event.key === "Escape") {
+    elements.searchResults.replaceChildren();
+    activeSearchResultIndex = -1;
+    elements.searchInput.removeAttribute("aria-activedescendant");
+  }
+});
+
+elements.searchClear.addEventListener("click", () => {
+  if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+  if (activeSearchAbortController) activeSearchAbortController.abort();
+  activeSearchSeq += 1;
+  elements.searchInput.value = "";
+  elements.searchClear.hidden = true;
+  elements.searchResults.replaceChildren();
+  renderedSearchResults = [];
+  activeSearchResultIndex = -1;
+  elements.searchInput.removeAttribute("aria-activedescendant");
+  elements.searchInput.focus();
 });
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".search-control")) {
     elements.searchResults.replaceChildren();
+    activeSearchResultIndex = -1;
+    elements.searchInput.removeAttribute("aria-activedescendant");
   }
 });
+
+function refreshPickBarTarget(immediateResolve = false) {
+  if (!isPickMode) return;
+  const lat = radarState.centerLat;
+  const lon = ((((radarState.centerLon + 180) % 360) + 360) % 360) - 180;
+  elements.pickSpotCoords.textContent = t("myLocation", {
+    latitude: lat.toFixed(5),
+    longitude: lon.toFixed(5),
+  });
+  pickedLocationName = null;
+  elements.pickSpotName.textContent = t("pickResolving");
+
+  if (pickLookupTimer) {
+    clearTimeout(pickLookupTimer);
+    pickLookupTimer = null;
+  }
+  const runResolve = async () => {
+    const seq = ++pickLookupSeq;
+    try {
+      const name = await reverseGeocode(lat, lon);
+      if (!isPickMode || seq !== pickLookupSeq) return;
+      pickedLocationName = name;
+      elements.pickSpotName.textContent = name || t("myLocation", {
+        latitude: lat.toFixed(5),
+        longitude: lon.toFixed(5),
+      });
+    } catch {
+      if (!isPickMode || seq !== pickLookupSeq) return;
+      pickedLocationName = null;
+      elements.pickSpotName.textContent = t("myLocation", {
+        latitude: lat.toFixed(5),
+        longitude: lon.toFixed(5),
+      });
+    }
+  };
+  if (immediateResolve) {
+    runResolve();
+  } else {
+    pickLookupTimer = setTimeout(runResolve, 380);
+  }
+}
+
+function setPickMode(enabled) {
+  isPickMode = enabled;
+  elements.radarPickBtn.setAttribute("aria-pressed", String(enabled));
+  elements.radarCrosshair.hidden = !enabled;
+  elements.radarPickBar.hidden = !enabled;
+  elements.radarLegend.hidden = enabled;
+  if (enabled) {
+    inspectSpot = null;
+    updateInspectCardDisplay();
+    refreshPickBarTarget(true);
+  } else {
+    if (pickLookupTimer) {
+      clearTimeout(pickLookupTimer);
+      pickLookupTimer = null;
+    }
+    pickLookupSeq += 1;
+  }
+  renderRadarTiles();
+}
+
+function setRadarExpanded(expanded) {
+  elements.radarShell.classList.toggle("is-expanded", expanded);
+  elements.radarExpand.textContent = expanded ? "✕" : "⛶";
+  elements.radarExpand.setAttribute("aria-label", t(expanded ? "collapseMap" : "expandMap"));
+  elements.radarExpand.title = t(expanded ? "collapseMap" : "expandMap");
+  if (currentSnapshot) renderRadarTiles();
+}
 
 document.addEventListener("keydown", (event) => {
   const tag = event.target?.tagName;
@@ -2421,7 +3104,11 @@ document.addEventListener("keydown", (event) => {
     elements.searchInput.focus();
     elements.searchInput.select();
   } else if (event.key === "Escape") {
-    if (inspectSpot) {
+    if (isPickMode) {
+      setPickMode(false);
+    } else if (elements.radarShell.classList.contains("is-expanded")) {
+      setRadarExpanded(false);
+    } else if (inspectSpot) {
       inspectSpot = null;
       updateInspectCardDisplay();
     }
@@ -2475,18 +3162,44 @@ elements.radarLayerButtons.forEach((button) => {
   });
 });
 
+elements.radarPickBtn.addEventListener("click", () => {
+  setPickMode(!isPickMode);
+});
+elements.pickCancelBtn.addEventListener("click", () => {
+  setPickMode(false);
+});
+elements.pickConfirmBtn.addEventListener("click", () => {
+  const lat = radarState.centerLat;
+  const lon = ((((radarState.centerLon + 180) % 360) + 360) % 360) - 180;
+  const target = {
+    name: pickedLocationName || t("myLocation", {
+      latitude: lat.toFixed(5),
+      longitude: lon.toFixed(5),
+    }),
+    latitude: lat,
+    longitude: lon,
+    accuracy: null,
+  };
+  setPickMode(false);
+  loadWeather(target);
+});
+
 elements.radarZoomIn.addEventListener("click", () => {
-  radarState.zoom = Math.min(14, radarState.zoom + 1);
+  radarState.zoom = Math.min(MAX_MAP_ZOOM, radarState.zoom + 1);
   renderRadarTiles();
 });
 elements.radarZoomOut.addEventListener("click", () => {
-  radarState.zoom = Math.max(3, radarState.zoom - 1);
+  radarState.zoom = Math.max(MIN_MAP_ZOOM, radarState.zoom - 1);
   renderRadarTiles();
 });
 elements.radarRecenter.addEventListener("click", () => {
   radarState.centerLat = radarState.lat;
   radarState.centerLon = radarState.lon;
   renderRadarTiles();
+  if (isPickMode) refreshPickBarTarget();
+});
+elements.radarExpand.addEventListener("click", () => {
+  setRadarExpanded(!elements.radarShell.classList.contains("is-expanded"));
 });
 elements.inspectClose.addEventListener("click", () => {
   inspectSpot = null;
@@ -2496,11 +3209,12 @@ elements.inspectLoadBtn.addEventListener("click", () => {
   if (!inspectSpot) return;
   const target = {
     name: inspectSpot.name || t("myLocation", {
-      latitude: inspectSpot.lat.toFixed(4),
-      longitude: inspectSpot.lon.toFixed(4),
+      latitude: inspectSpot.lat.toFixed(5),
+      longitude: inspectSpot.lon.toFixed(5),
     }),
     latitude: inspectSpot.lat,
     longitude: inspectSpot.lon,
+    accuracy: null,
   };
   inspectSpot = null;
   updateInspectCardDisplay();
@@ -2530,70 +3244,18 @@ elements.radarPlay.addEventListener("click", () => {
   }, 650);
 });
 
+const activePointers = new Map();
 let radarDragStart = null;
-elements.radarViewport.addEventListener("pointerdown", (e) => {
-  if (e.target.closest("button, .radar-inspect-card")) return;
-  radarDragStart = {
-    x: e.clientX,
-    y: e.clientY,
-    moved: false,
-    px: latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom),
-  };
-  elements.radarViewport.setPointerCapture(e.pointerId);
-});
-elements.radarViewport.addEventListener("pointermove", (e) => {
-  if (!radarDragStart) return;
-  const dx = e.clientX - radarDragStart.x;
-  const dy = e.clientY - radarDragStart.y;
-  if (Math.hypot(dx, dy) >= 6) radarDragStart.moved = true;
-  elements.radarStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-  const pinTransform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-  elements.radarPin.style.transform = pinTransform;
-  if (!elements.radarAccuracyRing.hidden) elements.radarAccuracyRing.style.transform = pinTransform;
-  if (!elements.radarInspectPin.hidden) elements.radarInspectPin.style.transform = pinTransform;
-});
-elements.radarViewport.addEventListener("pointerup", (e) => {
-  if (!radarDragStart) return;
-  const dx = e.clientX - radarDragStart.x;
-  const dy = e.clientY - radarDragStart.y;
-  const wasDrag = radarDragStart.moved;
-  const startPx = radarDragStart.px;
-  radarDragStart = null;
+let radarPinchStart = null;
+let lastMapTap = null;
+let pendingTapTimer = null;
 
-  if (wasDrag) {
-    const nextCenter = worldPixelToLatLon(startPx.x - dx, startPx.y - dy, radarState.zoom);
-    radarState.centerLat = nextCenter.lat;
-    radarState.centerLon = nextCenter.lon;
-    renderRadarTiles();
-  } else {
-    const rect = elements.radarViewport.getBoundingClientRect();
-    const relX = e.clientX - rect.left;
-    const relY = e.clientY - rect.top;
-    const worldX = startPx.x - rect.width / 2 + relX;
-    const worldY = startPx.y - rect.height / 2 + relY;
-    const tapped = worldPixelToLatLon(worldX, worldY, radarState.zoom);
-    const wrappedLon = ((((tapped.lon + 180) % 360) + 360) % 360) - 180;
-    inspectMapPoint(tapped.lat, wrappedLon);
-  }
-});
-elements.radarViewport.addEventListener("pointercancel", () => {
-  radarDragStart = null;
-  renderRadarTiles();
-});
-let lastWheelZoomAt = 0;
-elements.radarViewport.addEventListener("wheel", (e) => {
-  e.preventDefault();
-  const nowMs = Date.now();
-  if (nowMs - lastWheelZoomAt < 180) return;
-  lastWheelZoomAt = nowMs;
-
-  const delta = e.deltaY < 0 ? 1 : -1;
-  const nextZoom = Math.max(3, Math.min(14, radarState.zoom + delta));
+function zoomAtClientPoint(clientX, clientY, delta) {
+  const nextZoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, radarState.zoom + delta));
   if (nextZoom === radarState.zoom) return;
-
   const rect = elements.radarViewport.getBoundingClientRect();
-  const offsetX = e.clientX - rect.left - rect.width / 2;
-  const offsetY = e.clientY - rect.top - rect.height / 2;
+  const offsetX = clientX - rect.left - rect.width / 2;
+  const offsetY = clientY - rect.top - rect.height / 2;
   const centerPx = latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom);
   const factor = 2 ** (nextZoom - radarState.zoom);
   const nextCenter = worldPixelToLatLon(
@@ -2605,6 +3267,216 @@ elements.radarViewport.addEventListener("wheel", (e) => {
   radarState.centerLat = nextCenter.lat;
   radarState.centerLon = nextCenter.lon;
   renderRadarTiles();
+  if (isPickMode) refreshPickBarTarget();
+}
+
+function beginPinchGesture() {
+  const pts = [...activePointers.values()];
+  if (pts.length < 2) return;
+  const rect = elements.radarViewport.getBoundingClientRect();
+  const [p1, p2] = pts;
+  const startDist = Math.max(12, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+  const startMidX = (p1.x + p2.x) / 2 - rect.left;
+  const startMidY = (p1.y + p2.y) / 2 - rect.top;
+  radarPinchStart = {
+    startDist,
+    startMidX,
+    startMidY,
+    startZoom: radarState.zoom,
+    startPx: latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom),
+    curScale: 1,
+    curDx: 0,
+    curDy: 0,
+  };
+  elements.radarStage.style.transformOrigin = `${startMidX}px ${startMidY}px`;
+}
+
+function positionPinDuringPinch(pinEl, dx, dy, originX, originY, scale, isRing = false) {
+  if (pinEl.hidden) return;
+  const baseLeft = parseFloat(pinEl.style.left);
+  const baseTop = parseFloat(pinEl.style.top);
+  if (!Number.isFinite(baseLeft) || !Number.isFinite(baseTop)) return;
+  const shiftX = originX + dx + (baseLeft - originX) * scale - baseLeft;
+  const shiftY = originY + dy + (baseTop - originY) * scale - baseTop;
+  pinEl.style.transform = isRing
+    ? `translate(calc(-50% + ${shiftX}px), calc(-50% + ${shiftY}px)) scale(${scale})`
+    : `translate(calc(-50% + ${shiftX}px), calc(-50% + ${shiftY}px))`;
+}
+
+elements.radarViewport.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button, .radar-inspect-card, .radar-pick-bar")) return;
+  try { elements.radarViewport.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (pendingTapTimer) {
+    clearTimeout(pendingTapTimer);
+    pendingTapTimer = null;
+  }
+
+  if (activePointers.size === 1) {
+    radarPinchStart = null;
+    radarDragStart = {
+      pointerId: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      curX: e.clientX,
+      curY: e.clientY,
+      moved: false,
+      px: latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom),
+    };
+  } else if (activePointers.size === 2) {
+    if (radarDragStart?.moved) {
+      const dx = radarDragStart.curX - radarDragStart.x;
+      const dy = radarDragStart.curY - radarDragStart.y;
+      const midCenter = worldPixelToLatLon(radarDragStart.px.x - dx, radarDragStart.px.y - dy, radarState.zoom);
+      radarState.centerLat = midCenter.lat;
+      radarState.centerLon = midCenter.lon;
+      renderRadarTiles();
+    }
+    radarDragStart = null;
+    beginPinchGesture();
+  }
+});
+
+elements.radarViewport.addEventListener("pointermove", (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (radarPinchStart && activePointers.size >= 2) {
+    const [p1, p2] = [...activePointers.values()];
+    const rect = elements.radarViewport.getBoundingClientRect();
+    const curDist = Math.max(12, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+    const curMidX = (p1.x + p2.x) / 2 - rect.left;
+    const curMidY = (p1.y + p2.y) / 2 - rect.top;
+    const minScale = 2 ** (MIN_MAP_ZOOM - radarPinchStart.startZoom);
+    const maxScale = 2 ** (MAX_MAP_ZOOM - radarPinchStart.startZoom);
+    const scale = Math.max(minScale * 0.78, Math.min(maxScale * 1.25, curDist / radarPinchStart.startDist));
+    const dx = curMidX - radarPinchStart.startMidX;
+    const dy = curMidY - radarPinchStart.startMidY;
+
+    radarPinchStart.curScale = scale;
+    radarPinchStart.curDx = dx;
+    radarPinchStart.curDy = dy;
+
+    elements.radarStage.style.transformOrigin = `${radarPinchStart.startMidX}px ${radarPinchStart.startMidY}px`;
+    elements.radarStage.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+    positionPinDuringPinch(elements.radarPin, dx, dy, radarPinchStart.startMidX, radarPinchStart.startMidY, scale);
+    positionPinDuringPinch(elements.radarAccuracyRing, dx, dy, radarPinchStart.startMidX, radarPinchStart.startMidY, scale, true);
+    positionPinDuringPinch(elements.radarInspectPin, dx, dy, radarPinchStart.startMidX, radarPinchStart.startMidY, scale);
+    return;
+  }
+
+  if (radarDragStart && e.pointerId === radarDragStart.pointerId) {
+    const dx = e.clientX - radarDragStart.x;
+    const dy = e.clientY - radarDragStart.y;
+    radarDragStart.curX = e.clientX;
+    radarDragStart.curY = e.clientY;
+    if (Math.hypot(dx, dy) >= 6) radarDragStart.moved = true;
+    elements.radarStage.style.transformOrigin = "0 0";
+    elements.radarStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    const pinTransform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    elements.radarPin.style.transform = pinTransform;
+    if (!elements.radarAccuracyRing.hidden) elements.radarAccuracyRing.style.transform = pinTransform;
+    if (!elements.radarInspectPin.hidden) elements.radarInspectPin.style.transform = pinTransform;
+  }
+});
+
+function handleRadarPointerEnd(e) {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.delete(e.pointerId);
+
+  if (radarPinchStart) {
+    const { startMidX, startMidY, startZoom, startPx, curScale, curDx, curDy } = radarPinchStart;
+    radarPinchStart = null;
+    const rect = elements.radarViewport.getBoundingClientRect();
+    const offsetX = startMidX - rect.width / 2;
+    const offsetY = startMidY - rect.height / 2;
+    const nextZoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, Math.round(startZoom + Math.log2(curScale))));
+    const factor = 2 ** (nextZoom - startZoom);
+    const nextCenter = worldPixelToLatLon(
+      (startPx.x + offsetX) * factor - (offsetX + curDx),
+      (startPx.y + offsetY) * factor - (offsetY + curDy),
+      nextZoom,
+    );
+    radarState.zoom = nextZoom;
+    radarState.centerLat = nextCenter.lat;
+    radarState.centerLon = nextCenter.lon;
+
+    if (activePointers.size === 1) {
+      const [remId, remPt] = activePointers.entries().next().value;
+      radarDragStart = {
+        pointerId: remId,
+        x: remPt.x,
+        y: remPt.y,
+        curX: remPt.x,
+        curY: remPt.y,
+        moved: true,
+        px: latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom),
+      };
+    } else {
+      radarDragStart = null;
+    }
+    renderRadarTiles();
+    if (isPickMode) refreshPickBarTarget();
+    return;
+  }
+
+  if (radarDragStart && e.pointerId === radarDragStart.pointerId) {
+    const dx = e.clientX - radarDragStart.x;
+    const dy = e.clientY - radarDragStart.y;
+    const wasDrag = radarDragStart.moved;
+    const startPx = radarDragStart.px;
+    radarDragStart = null;
+
+    if (wasDrag) {
+      const nextCenter = worldPixelToLatLon(startPx.x - dx, startPx.y - dy, radarState.zoom);
+      radarState.centerLat = nextCenter.lat;
+      radarState.centerLon = nextCenter.lon;
+      renderRadarTiles();
+      if (isPickMode) refreshPickBarTarget();
+    } else if (e.type === "pointerup") {
+      const nowMs = Date.now();
+      const tapX = e.clientX;
+      const tapY = e.clientY;
+      if (lastMapTap && nowMs - lastMapTap.time < 300 && Math.hypot(tapX - lastMapTap.x, tapY - lastMapTap.y) < 32) {
+        lastMapTap = null;
+        zoomAtClientPoint(tapX, tapY, 1);
+      } else {
+        lastMapTap = { time: nowMs, x: tapX, y: tapY };
+        const rect = elements.radarViewport.getBoundingClientRect();
+        pendingTapTimer = setTimeout(() => {
+          pendingTapTimer = null;
+          lastMapTap = null;
+          const relX = tapX - rect.left;
+          const relY = tapY - rect.top;
+          const tapped = worldPixelToLatLon(startPx.x - rect.width / 2 + relX, startPx.y - rect.height / 2 + relY, radarState.zoom);
+          const wrappedLon = ((((tapped.lon + 180) % 360) + 360) % 360) - 180;
+          if (isPickMode) {
+            radarState.centerLat = tapped.lat;
+            radarState.centerLon = wrappedLon;
+            renderRadarTiles();
+            refreshPickBarTarget(true);
+          } else {
+            inspectMapPoint(tapped.lat, wrappedLon);
+          }
+        }, 230);
+      }
+    }
+  }
+}
+
+elements.radarViewport.addEventListener("pointerup", handleRadarPointerEnd);
+elements.radarViewport.addEventListener("pointercancel", handleRadarPointerEnd);
+elements.radarViewport.addEventListener("gesturestart", (e) => e.preventDefault());
+elements.radarViewport.addEventListener("gesturechange", (e) => e.preventDefault());
+
+let lastWheelZoomAt = 0;
+elements.radarViewport.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const nowMs = Date.now();
+  if (nowMs - lastWheelZoomAt < 160) return;
+  lastWheelZoomAt = nowMs;
+  zoomAtClientPoint(e.clientX, e.clientY, e.deltaY < 0 ? 1 : -1);
 }, { passive: false });
 window.addEventListener("resize", () => {
   if (currentSnapshot) renderRadarTiles();

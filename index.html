@@ -87,7 +87,8 @@
             <form id="search-form" role="search">
               <label class="sr-only" for="city-search" data-i18n="searchLabel">ابحث عن مدينة</label>
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="city-search" name="city" type="search" placeholder="ابحث عن مدينة أو عنوان أو قرية..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" required>
+              <input id="city-search" name="city" type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث عن مدينة أو عنوان أو قرية..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" required>
+              <button id="search-clear" class="search-clear" type="button" aria-label="مسح البحث" title="مسح البحث" data-i18n-aria="clearSearch" data-i18n-title="clearSearch" hidden>✕</button>
               <button id="search-submit" type="submit" data-i18n="searchButton">بحث</button>
             </form>
             <div class="search-results" id="search-results" role="listbox" aria-label="نتائج البحث" data-i18n-aria="searchResults"></div>
@@ -96,14 +97,14 @@
             <span aria-hidden="true">⌖</span>
             <span data-i18n="locationButton">استخدم موقعي</span>
           </button>
-          <p class="location-hint" data-i18n="locationHint">سيستخدم المتصفح موقعك عند الضغط على الزر. فعّلي خدمات الموقع في الجهاز لتحسين الدقة.</p>
+          <p class="location-hint" data-i18n="locationHint">سيستخدم المتصفح موقعك عند الضغط على الزر. فعّل خدمات الموقع في الجهاز لتحسين الدقة.</p>
         </section>
 
         <section class="favorites-panel" id="favorites-panel" aria-labelledby="favorites-title" hidden>
           <div class="favorites-heading">
             <h2 id="favorites-title" data-i18n="favoritesTitle">مدنك المفضلة</h2>
             <span data-i18n="favoritesHint">وصول سريع للطقس</span>
-            <button class="compare-favorites" id="compare-favorites" type="button" disabled title="أضيفي مدينتين على الأقل للمقارنة" data-i18n-title="compareDisabledTitle" data-i18n="compareButton">قارن الطقس</button>
+            <button class="compare-favorites" id="compare-favorites" type="button" disabled title="أضف مدينتين على الأقل للمقارنة" data-i18n-title="compareDisabledTitle" data-i18n="compareButton">قارن الطقس</button>
           </div>
           <div class="favorite-list" id="favorite-list"></div>
           <div class="favorites-comparison" id="favorites-comparison" hidden>
@@ -134,6 +135,7 @@
                 <p class="weather-label" id="weather-description" data-i18n="weatherLabel">حالة الطقس</p>
                 <h2 id="weather-location" data-i18n="weatherPlaceholder">الطقس في مدينتك</h2>
                 <p class="updated-at" id="updated-at" data-i18n="waitingWeather">بانتظار بيانات الطقس</p>
+                <p class="location-coords" id="location-coords" hidden></p>
                 <span class="accuracy-pill" id="location-accuracy-pill" hidden></span>
               </div>
               <div class="weather-actions">
@@ -396,6 +398,7 @@
               <h2 id="radar-title" data-i18n="radarTitle">خريطة ورادار الطقس التفاعلية</h2>
             </div>
             <div class="radar-toolbar">
+              <button type="button" class="radar-pick-btn" id="radar-pick-btn" aria-pressed="false" data-i18n="pickLocationBtn">📍 حدّد موقعي من الخريطة</button>
               <div class="radar-layer-tabs" role="group" aria-label="شكل الخريطة" data-i18n-aria="mapStyleGroup">
                 <button type="button" class="is-active" data-map-style="osm" data-i18n="mapStyleStreet">خريطة</button>
                 <button type="button" data-map-style="satellite" data-i18n="mapStyleSat">أقمار صناعية</button>
@@ -406,15 +409,17 @@
               </div>
             </div>
           </div>
-          <div class="radar-shell">
+          <div class="radar-shell" id="radar-shell">
             <div class="radar-viewport" id="radar-viewport" role="region" aria-label="خريطة رادار الطقس" data-i18n-aria="radarMapAria">
               <div class="radar-stage" id="radar-stage">
                 <div class="radar-tiles-base" id="radar-tiles-base"></div>
                 <div class="radar-tiles-overlay" id="radar-tiles-overlay"></div>
+                <div class="radar-tiles-labels" id="radar-tiles-labels"></div>
               </div>
               <div class="radar-accuracy-ring" id="radar-accuracy-ring" hidden aria-hidden="true"></div>
               <div class="radar-pin" id="radar-pin" aria-hidden="true"></div>
               <div class="radar-inspect-pin" id="radar-inspect-pin" hidden aria-hidden="true"></div>
+              <div class="radar-crosshair" id="radar-crosshair" hidden aria-hidden="true"><span></span></div>
               <div class="radar-hud" id="radar-hud" aria-hidden="true">
                 <span class="hud-wind-arrow" id="hud-wind-arrow">↑</span>
                 <span id="hud-info">--</span>
@@ -423,6 +428,7 @@
                 <button type="button" id="radar-zoom-in" aria-label="تكبير الخريطة" data-i18n-aria="zoomIn">+</button>
                 <button type="button" id="radar-zoom-out" aria-label="تصغير الخريطة" data-i18n-aria="zoomOut">−</button>
                 <button type="button" id="radar-recenter" aria-label="العودة للموقع" data-i18n-aria="recenterMap">⌖</button>
+                <button type="button" id="radar-expand" aria-label="توسيع الخريطة" data-i18n-aria="expandMap" title="توسيع الخريطة" data-i18n-title="expandMap">⛶</button>
               </div>
               <div class="radar-inspect-card" id="radar-inspect-card" hidden>
                 <button type="button" class="inspect-close" id="inspect-close" aria-label="إغلاق" data-i18n-aria="closeDetails">×</button>
@@ -434,15 +440,25 @@
                   </div>
                 </div>
                 <p class="inspect-weather" id="inspect-weather">--</p>
-                <button type="button" class="inspect-load-btn" id="inspect-load-btn" data-i18n="loadSpotWeather">عرض الطقس الكامل هنا</button>
+                <button type="button" class="inspect-load-btn" id="inspect-load-btn" data-i18n="loadSpotWeather">اعتماد كموقعي وعرض الطقس</button>
               </div>
-              <div class="radar-legend" aria-hidden="true">
+              <div class="radar-pick-bar" id="radar-pick-bar" hidden>
+                <div class="pick-bar-info">
+                  <strong id="pick-spot-name">--</strong>
+                  <span id="pick-spot-coords">--</span>
+                </div>
+                <div class="pick-bar-actions">
+                  <button type="button" class="pick-confirm-btn" id="pick-confirm-btn" data-i18n="confirmPickedLocation">اعتماد الموقع</button>
+                  <button type="button" class="pick-cancel-btn" id="pick-cancel-btn" data-i18n="cancelPick">إلغاء</button>
+                </div>
+              </div>
+              <div class="radar-legend" id="radar-legend" aria-hidden="true">
                 <span data-i18n="radarLight">خفيف</span>
                 <i class="legend-bar"></i>
                 <span data-i18n="radarHeavy">غزير</span>
               </div>
             </div>
-            <p class="radar-tip" data-i18n="radarTapHint">اضغط على أي مكان في الخريطة لمعاينة طقسه، أو اسحب للتنقل وكبّر بالعجلة.</p>
+            <p class="radar-tip" data-i18n="radarTapHint">قرّب وباعد بإصبعين للتكبير، اسحب للتنقل، أو حدّد موقعك بنفسك على الخريطة.</p>
             <div class="radar-controls">
               <button type="button" class="radar-play-btn" id="radar-play" aria-label="تشغيل حركة الرادار" data-i18n-aria="radarPlay">▶</button>
               <input type="range" class="radar-scrubber" id="radar-scrubber" min="0" max="0" value="0" aria-label="الخط الزمني للرادار" data-i18n-aria="radarTimeline">
@@ -527,7 +543,7 @@
       <footer class="footer">
         <div class="footer-meta">
           <span data-i18n="footerData">بيانات الطقس من Open-Meteo</span>
-          <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+          <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap · CARTO · Esri</a>
           <span id="offline-note" data-i18n="offlineAuto">تحديث تلقائي عند توفر الإنترنت</span>
         </div>
         <a
