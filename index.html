@@ -134,6 +134,7 @@
                 <p class="weather-label" id="weather-description" data-i18n="weatherLabel">حالة الطقس</p>
                 <h2 id="weather-location" data-i18n="weatherPlaceholder">الطقس في مدينتك</h2>
                 <p class="updated-at" id="updated-at" data-i18n="waitingWeather">بانتظار بيانات الطقس</p>
+                <span class="accuracy-pill" id="location-accuracy-pill" hidden></span>
               </div>
               <div class="weather-actions">
                 <button class="share-weather" id="share-weather" type="button" aria-label="مشاركة حالة الطقس" title="مشاركة حالة الطقس" data-i18n-aria="shareAria" data-i18n-title="shareAria" disabled>↗</button>
@@ -144,7 +145,10 @@
               <span class="temperature" id="temperature">--</span>
               <span class="temperature-unit" id="temperature-unit">°م</span>
             </div>
-            <p class="feels-summary"><span data-i18n="feelsLabel">المحسوسة</span> <strong id="feels-like">--</strong></p>
+            <div class="feels-row">
+              <p class="feels-summary"><span data-i18n="feelsLabel">المحسوسة</span> <strong id="feels-like">--</strong></p>
+              <span class="yesterday-pill" id="yesterday-delta" hidden></span>
+            </div>
           </div>
 
           <div class="weather-details" aria-label="تفاصيل الطقس" data-i18n-aria="weatherDetails">
@@ -168,6 +172,7 @@
               <span class="detail-icon" aria-hidden="true">⏱️</span>
               <span class="detail-label" data-i18n="pressure">الضغط</span>
               <strong id="pressure">--</strong>
+              <span class="detail-sub" id="pressure-trend"></span>
             </article>
             <article class="detail-tile">
               <span class="detail-icon" aria-hidden="true">🔆</span>
@@ -278,6 +283,12 @@
               <strong id="rain-total">--</strong>
             </div>
           </div>
+          <div class="rain-minutely" id="rain-minutely" hidden>
+            <div class="rain-minutely-head">
+              <span data-i18n="rainMinutelyTitle">توقعات المطر خلال الساعتين القادمتين (كل 15 دقيقة)</span>
+            </div>
+            <div class="rain-bars" id="rain-bars"></div>
+          </div>
         </section>
 
         <section class="outing-card" aria-labelledby="outing-title">
@@ -379,14 +390,20 @@
         </section>
 
         <section class="forecast-section radar-section" aria-labelledby="radar-title">
-          <div class="section-heading">
+          <div class="section-heading radar-heading-bar">
             <div>
               <p class="eyebrow" data-i18n="radarEyebrow">خريطة حية للأمطار والسحب</p>
-              <h2 id="radar-title" data-i18n="radarTitle">رادار الطقس المباشر</h2>
+              <h2 id="radar-title" data-i18n="radarTitle">خريطة ورادار الطقس التفاعلية</h2>
             </div>
-            <div class="radar-layer-tabs" role="group" aria-label="طبقة الخريطة" data-i18n-aria="radarLayerGroup">
-              <button type="button" class="is-active" data-radar-layer="radar" data-i18n="radarLayerRain">الأمطار</button>
-              <button type="button" data-radar-layer="satellite" data-i18n="radarLayerClouds">السحب</button>
+            <div class="radar-toolbar">
+              <div class="radar-layer-tabs" role="group" aria-label="شكل الخريطة" data-i18n-aria="mapStyleGroup">
+                <button type="button" class="is-active" data-map-style="osm" data-i18n="mapStyleStreet">خريطة</button>
+                <button type="button" data-map-style="satellite" data-i18n="mapStyleSat">أقمار صناعية</button>
+              </div>
+              <div class="radar-layer-tabs" role="group" aria-label="طبقة الخريطة" data-i18n-aria="radarLayerGroup">
+                <button type="button" class="is-active" data-radar-layer="radar" data-i18n="radarLayerRain">الأمطار</button>
+                <button type="button" data-radar-layer="satellite" data-i18n="radarLayerClouds">السحب</button>
+              </div>
             </div>
           </div>
           <div class="radar-shell">
@@ -395,11 +412,29 @@
                 <div class="radar-tiles-base" id="radar-tiles-base"></div>
                 <div class="radar-tiles-overlay" id="radar-tiles-overlay"></div>
               </div>
+              <div class="radar-accuracy-ring" id="radar-accuracy-ring" hidden aria-hidden="true"></div>
               <div class="radar-pin" id="radar-pin" aria-hidden="true"></div>
+              <div class="radar-inspect-pin" id="radar-inspect-pin" hidden aria-hidden="true"></div>
+              <div class="radar-hud" id="radar-hud" aria-hidden="true">
+                <span class="hud-wind-arrow" id="hud-wind-arrow">↑</span>
+                <span id="hud-info">--</span>
+              </div>
               <div class="radar-zoom-controls">
                 <button type="button" id="radar-zoom-in" aria-label="تكبير الخريطة" data-i18n-aria="zoomIn">+</button>
                 <button type="button" id="radar-zoom-out" aria-label="تصغير الخريطة" data-i18n-aria="zoomOut">−</button>
                 <button type="button" id="radar-recenter" aria-label="العودة للموقع" data-i18n-aria="recenterMap">⌖</button>
+              </div>
+              <div class="radar-inspect-card" id="radar-inspect-card" hidden>
+                <button type="button" class="inspect-close" id="inspect-close" aria-label="إغلاق" data-i18n-aria="closeDetails">×</button>
+                <div class="inspect-top">
+                  <span class="inspect-icon" id="inspect-icon">📍</span>
+                  <div>
+                    <strong id="inspect-name">--</strong>
+                    <span class="inspect-coords" id="inspect-coords">--</span>
+                  </div>
+                </div>
+                <p class="inspect-weather" id="inspect-weather">--</p>
+                <button type="button" class="inspect-load-btn" id="inspect-load-btn" data-i18n="loadSpotWeather">عرض الطقس الكامل هنا</button>
               </div>
               <div class="radar-legend" aria-hidden="true">
                 <span data-i18n="radarLight">خفيف</span>
@@ -407,6 +442,7 @@
                 <span data-i18n="radarHeavy">غزير</span>
               </div>
             </div>
+            <p class="radar-tip" data-i18n="radarTapHint">اضغط على أي مكان في الخريطة لمعاينة طقسه، أو اسحب للتنقل وكبّر بالعجلة.</p>
             <div class="radar-controls">
               <button type="button" class="radar-play-btn" id="radar-play" aria-label="تشغيل حركة الرادار" data-i18n-aria="radarPlay">▶</button>
               <input type="range" class="radar-scrubber" id="radar-scrubber" min="0" max="0" value="0" aria-label="الخط الزمني للرادار" data-i18n-aria="radarTimeline">
