@@ -1,9 +1,7 @@
-const CACHE_NAME = "samaa-weather-v21";
+const CACHE_NAME = "samaa-weather-v23";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./style.css?v=17",
-  "./app.js?v=16",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",

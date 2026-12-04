@@ -1,5 +1,6 @@
 const STORAGE_KEY = "samaa-weather-cache-v1";
 const FAVORITES_KEY = "samaa-favorite-cities-v1";
+const LAST_LOCATION_KEY = "samaa-last-location-v1";
 const LANGUAGE_KEY = "samaa-weather-language-v1";
 const THEME_KEY = "samaa-weather-theme-v1";
 const MAX_FAVORITES = 5;
@@ -104,6 +105,49 @@ const MESSAGES = {
     serviceWorkerFailed: "تعذر تفعيل وضع التثبيت والعمل دون اتصال في هذا المتصفح.",
     languageSaveFailed: "تعذر حفظ اختيار اللغة على هذا الجهاز.", languageChanged: "تم تغيير لغة التطبيق.",
     defaultCity: "القاهرة، مصر", hourSuffix: "ص", hourAfternoon: "م",
+    visibility: "الرؤية", dewPoint: "نقطة الندى", cloudCover: "الغيوم",
+    astronomyAria: "الشمس والقمر", sunTrackerEyebrow: "مسار الشمس اليوم", daylightDuration: "ساعات النهار",
+    moonEyebrow: "التقويم القمري", moonTitle: "طور القمر",
+    lifestyleEyebrow: "توصيات مخصصة لوقتك", lifestyleTitle: "اللبس والأنشطة اليومية",
+    lifestyleNote: "محسوبة من الطقس وجودة الهواء", wearLabel: "ماذا ترتدي",
+    sportLabel: "الرياضة بالخارج", driveLabel: "القيادة والرؤية", breathLabel: "راحة التنفس",
+    aqiEyebrow: "تحليل الغلاف الجوي", aqiTitle: "تفاصيل جودة الهواء", euAqi: "المؤشر الأوروبي",
+    radarEyebrow: "خريطة حية للأمطار والسحب", radarTitle: "رادار الطقس المباشر",
+    radarLayerGroup: "طبقة الخريطة", radarLayerRain: "الأمطار", radarLayerClouds: "السحب",
+    radarMapAria: "خريطة رادار الطقس", zoomIn: "تكبير الخريطة", zoomOut: "تصغير الخريطة",
+    recenterMap: "العودة للموقع", radarLight: "خفيف", radarHeavy: "غزير",
+    radarPlay: "تشغيل حركة الرادار", radarPause: "إيقاف حركة الرادار", radarTimeline: "الخط الزمني للرادار",
+    chartMetricGroup: "مقياس الرسم البياني", chartTemp: "الحرارة", chartRain: "الأمطار",
+    chartWind: "الرياح", chartUv: "UV", chartTitle: "منحنى الطقس التفاعلي",
+    gustsShort: "هبّات {speed}", dirN: "شمال", dirNE: "شمال شرق", dirE: "شرق", dirSE: "جنوب شرق",
+    dirS: "جنوب", dirSW: "جنوب غرب", dirW: "غرب", dirNW: "شمال غرب",
+    kmUnit: "كم", meterUnit: "م", hoursMinutes: "{h}س {m}د",
+    untilSunset: "متبقي للغروب {time}", untilSunrise: "ليلاً · الشروق {sunrise}",
+    moonNew: "محاق", moonWaxCrescent: "هلال متزايد", moonFirstQuarter: "تربيع أول",
+    moonWaxGibbous: "أحدب متزايد", moonFull: "بدر مكتمل", moonWanGibbous: "أحدب متناقص",
+    moonLastQuarter: "تربيع ثانٍ", moonWanCrescent: "هلال متناقص",
+    moonAgeText: "عمر القمر {days} يوم",
+    alertStormTitle: "تنبيه عواصف رعدية", alertStormText: "توجد خلايا رعدية متوقعة. يُفضل البقاء في أماكن مغلقة وتجنب المناطق المكشوفة.",
+    alertHeatTitle: "تحذير حرارة شديدة", alertHeatText: "درجات الحرارة مرتفعة جدًا. تجنب الشمس المباشرة وأكثر من شرب الماء.",
+    alertColdTitle: "تحذير طقس شديد البرودة", alertColdText: "انخفاض حاد في الحرارة. ارتدِ ملابس ثقيلة خاصة في ساعات الليل والصباح الباكر.",
+    alertWindTitle: "تنبيه رياح قوية", alertWindText: "هبّات الرياح نشطة وقوية؛ توخَّ الحذر أثناء القيادة والأعمال الخارجية.",
+    alertAqiTitle: "تنبيه جودة هواء منخفضة", alertAqiText: "مستوى التلوث مرتفع حاليًا؛ قلل الأنشطة المجهدة بالخارج.",
+    alertFogTitle: "تحذير انخفاض الرؤية", alertFogText: "الضباب يقلل مدى الرؤية الأفقية. التزم بالهدوء أثناء القيادة.",
+    wearCold: "معطف ثقيل وطبقات دافئة", wearColdDesc: "الجو بارد؛ يُنصح بارتداء جاكيت شتوي ووشاح.",
+    wearCool: "جاكيت خفيف أو كاجوال", wearCoolDesc: "برودة لطيفة؛ طبقة إضافية مناسبة للمساء.",
+    wearMild: "ملابس قطنية مريحة", wearMildDesc: "أجواء معتدلة ومناسبة لمعظم الأنشطة.",
+    wearHot: "ملابس خفيفة وفاتحة اللون", wearHotDesc: "الجو حار؛ اختر أقمشة قطنية تسمح بالتهوية.",
+    wearRainSuffix: " ولا تنسَ المظلة.",
+    sportGreat: "ممتاز للرياضة", sportGreatDesc: "حرارة معتدلة وهواء مريح للجري أو المشي.",
+    sportFair: "مقبول مع الحذر", sportFairDesc: "اختر أوقات الصباح أو المساء وتجنب ذروة الحرارة أو الرياح.",
+    sportPoor: "يفضل التمرين بالداخل", sportPoorDesc: "الظروف الجوية أو جودة الهواء غير مناسبة للمجهود الشاق.",
+    driveClear: "رؤية ممتازة", driveClearDesc: "الطرق واضحة ومدى الرؤية واسع وآمن للقيادة.",
+    driveCaution: "انتبه أثناء القيادة", driveCautionDesc: "أمطار أو رياح نشطة قد تؤثر على ثبات السيارة.",
+    driveFog: "رؤية محدودة", driveFogDesc: "ضباب أو تدنٍ في الرؤية؛ خفف السرعة واستخدم مصابيح الضباب.",
+    breathGood: "هواء نقي ومريح", breathGoodDesc: "معدل الجسيمات الدقيقة منخفض وآمن للجميع.",
+    breathMod: "مقبول عمومًا", breathModDesc: "مناسب لأغلب الأشخاص؛ قد يشعر الحساسون بانزعاج طفيف.",
+    breathPoor: "تجنب المجهود الطويل", breathPoorDesc: "ارتفاع في الجسيمات العالقة؛ يُفضل تقليل البقاء خارجًا.",
+    radarUnavailable: "تعذّر تحميل طبقات الرادار حاليًا",
   },
   en: {
     brandName: "Weather Around You", brandAria: "Weather Around You - Home", topbarNote: "Clearer forecasts, wherever you are",
@@ -213,6 +257,49 @@ const MESSAGES = {
     serviceWorkerFailed: "Could not enable installation and offline support in this browser.",
     languageSaveFailed: "Could not save your language choice on this device.", languageChanged: "App language changed.",
     defaultCity: "Cairo, Egypt", hourSuffix: "AM", hourAfternoon: "PM",
+    visibility: "Visibility", dewPoint: "Dew point", cloudCover: "Cloud cover",
+    astronomyAria: "Sun and Moon", sunTrackerEyebrow: "Today's solar path", daylightDuration: "Daylight",
+    moonEyebrow: "Lunar calendar", moonTitle: "Moon phase",
+    lifestyleEyebrow: "Tailored to your conditions", lifestyleTitle: "Clothing & Daily Indices",
+    lifestyleNote: "Calculated from weather & air quality", wearLabel: "What to wear",
+    sportLabel: "Outdoor workout", driveLabel: "Driving & visibility", breathLabel: "Breathing comfort",
+    aqiEyebrow: "Atmospheric breakdown", aqiTitle: "Air Quality Details", euAqi: "EU AQI",
+    radarEyebrow: "Live precipitation & cloud map", radarTitle: "Live Weather Radar",
+    radarLayerGroup: "Map layer", radarLayerRain: "Rain", radarLayerClouds: "Clouds",
+    radarMapAria: "Live weather radar map", zoomIn: "Zoom in", zoomOut: "Zoom out",
+    recenterMap: "Recenter map", radarLight: "Light", radarHeavy: "Heavy",
+    radarPlay: "Play radar loop", radarPause: "Pause radar loop", radarTimeline: "Radar timeline",
+    chartMetricGroup: "Chart metric", chartTemp: "Temp", chartRain: "Rain",
+    chartWind: "Wind", chartUv: "UV", chartTitle: "Interactive Weather Curve",
+    gustsShort: "Gusts {speed}", dirN: "N", dirNE: "NE", dirE: "E", dirSE: "SE",
+    dirS: "S", dirSW: "SW", dirW: "W", dirNW: "NW",
+    kmUnit: "km", meterUnit: "m", hoursMinutes: "{h}h {m}m",
+    untilSunset: "{time} until sunset", untilSunrise: "Night · Sunrise {sunrise}",
+    moonNew: "New Moon", moonWaxCrescent: "Waxing Crescent", moonFirstQuarter: "First Quarter",
+    moonWaxGibbous: "Waxing Gibbous", moonFull: "Full Moon", moonWanGibbous: "Waning Gibbous",
+    moonLastQuarter: "Last Quarter", moonWanCrescent: "Waning Crescent",
+    moonAgeText: "Lunar age: {days} days",
+    alertStormTitle: "Thunderstorm Advisory", alertStormText: "Storm activity detected nearby. Stay indoors and avoid open areas.",
+    alertHeatTitle: "Extreme Heat Warning", alertHeatText: "Dangerously high temperatures. Stay hydrated and avoid midday sun.",
+    alertColdTitle: "Freeze / Cold Advisory", alertColdText: "Very cold temperatures expected. Wear layered thermal clothing.",
+    alertWindTitle: "Strong Wind Advisory", alertWindText: "Strong gusts expected. Use caution when driving or outdoors.",
+    alertAqiTitle: "Poor Air Quality Alert", alertAqiText: "Elevated air pollution levels. Limit prolonged outdoor exertion.",
+    alertFogTitle: "Low Visibility Warning", alertFogText: "Dense fog reduces visibility. Drive slowly and use fog lights.",
+    wearCold: "Heavy coat & warm layers", wearColdDesc: "Chilly conditions; wear a winter jacket and scarf.",
+    wearCool: "Light jacket or layered outfit", wearCoolDesc: "Crisp air; bring an extra layer for the evening.",
+    wearMild: "Comfortable breathable layers", wearMildDesc: "Mild temperatures ideal for most daily plans.",
+    wearHot: "Light, airy cotton clothing", wearHotDesc: "Hot weather; choose light colors and stay hydrated.",
+    wearRainSuffix: " Bring an umbrella.",
+    sportGreat: "Great for outdoor workouts", sportGreatDesc: "Comfortable temperature and clean air for running or cycling.",
+    sportFair: "Moderate — pick cooler hours", sportFairDesc: "Best early morning or evening away from peak heat or wind.",
+    sportPoor: "Prefer indoor workouts", sportPoorDesc: "Weather or air quality is tough for intense outdoor exercise.",
+    driveClear: "Clear visibility", driveClearDesc: "Roads have wide visibility and calm conditions.",
+    driveCaution: "Drive with care", driveCautionDesc: "Rain or strong gusts may reduce traction and stability.",
+    driveFog: "Reduced visibility", driveFogDesc: "Fog or mist lowers visibility; slow down and keep safe distance.",
+    breathGood: "Fresh & clean air", breathGoodDesc: "Low particulate levels; comfortable for everyone.",
+    breathMod: "Generally acceptable", breathModDesc: "Sensitive individuals may notice mild air irritation.",
+    breathPoor: "Limit outdoor exertion", breathPoorDesc: "Elevated particulates detected; keep windows closed if sensitive.",
+    radarUnavailable: "Radar layers are temporarily unavailable",
   },
 };
 
@@ -244,6 +331,14 @@ function temperatureUnit() {
 }
 
 function defaultLocation() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAST_LOCATION_KEY) || "null");
+    if (saved && typeof saved.name === "string" && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage read failure
+  }
   return { name: t("defaultCity"), latitude: 30.0444, longitude: 31.2357 };
 }
 
@@ -272,6 +367,11 @@ const elements = {
   installButton: document.querySelector("#install-button"),
   themeColorMeta: document.querySelector("#theme-color-meta"),
   status: document.querySelector("#status-message"),
+  weatherAlert: document.querySelector("#weather-alert"),
+  alertBadge: document.querySelector("#alert-badge"),
+  alertTitle: document.querySelector("#alert-title"),
+  alertText: document.querySelector("#alert-text"),
+  weatherCard: document.querySelector("#weather-card"),
   location: document.querySelector("#weather-location"),
   description: document.querySelector("#weather-description"),
   symbol: document.querySelector("#weather-symbol"),
@@ -280,11 +380,51 @@ const elements = {
   feelsLike: document.querySelector("#feels-like"),
   humidity: document.querySelector("#humidity"),
   wind: document.querySelector("#wind"),
+  windMeta: document.querySelector("#wind-meta"),
   airQuality: document.querySelector("#air-quality"),
   pressure: document.querySelector("#pressure"),
   uvIndex: document.querySelector("#uv-index"),
+  visibility: document.querySelector("#visibility"),
+  dewPoint: document.querySelector("#dew-point"),
+  cloudCover: document.querySelector("#cloud-cover"),
   sunrise: document.querySelector("#sunrise"),
   sunset: document.querySelector("#sunset"),
+  daylightDuration: document.querySelector("#daylight-duration"),
+  daylightRemaining: document.querySelector("#daylight-remaining"),
+  solarArcVisual: document.querySelector("#solar-arc-visual"),
+  moonIcon: document.querySelector("#moon-icon"),
+  moonPhase: document.querySelector("#moon-phase"),
+  moonIllumination: document.querySelector("#moon-illumination"),
+  moonAge: document.querySelector("#moon-age"),
+  wearAdvice: document.querySelector("#wear-advice"),
+  wearDetail: document.querySelector("#wear-detail"),
+  sportAdvice: document.querySelector("#sport-advice"),
+  sportDetail: document.querySelector("#sport-detail"),
+  driveAdvice: document.querySelector("#drive-advice"),
+  driveDetail: document.querySelector("#drive-detail"),
+  breathAdvice: document.querySelector("#breath-advice"),
+  breathDetail: document.querySelector("#breath-detail"),
+  aqiScore: document.querySelector("#aqi-score"),
+  aqiCategory: document.querySelector("#aqi-category"),
+  aqiMarker: document.querySelector("#aqi-marker"),
+  aqiPm25: document.querySelector("#aqi-pm25"),
+  aqiPm10: document.querySelector("#aqi-pm10"),
+  aqiO3: document.querySelector("#aqi-o3"),
+  aqiNo2: document.querySelector("#aqi-no2"),
+  aqiEu: document.querySelector("#aqi-eu"),
+  radarViewport: document.querySelector("#radar-viewport"),
+  radarTilesBase: document.querySelector("#radar-tiles-base"),
+  radarTilesOverlay: document.querySelector("#radar-tiles-overlay"),
+  radarPin: document.querySelector("#radar-pin"),
+  radarZoomIn: document.querySelector("#radar-zoom-in"),
+  radarZoomOut: document.querySelector("#radar-zoom-out"),
+  radarRecenter: document.querySelector("#radar-recenter"),
+  radarPlay: document.querySelector("#radar-play"),
+  radarScrubber: document.querySelector("#radar-scrubber"),
+  radarTime: document.querySelector("#radar-time"),
+  radarLayerButtons: [...document.querySelectorAll("[data-radar-layer]")],
+  chartMetricButtons: [...document.querySelectorAll("[data-chart-metric]")],
+  chartTooltip: document.querySelector("#chart-tooltip"),
   insights: document.querySelector("#insights-list"),
   rainSummary: document.querySelector("#rain-summary"),
   rainNext: document.querySelector("#rain-next"),
@@ -321,6 +461,7 @@ let favoriteLocations = [];
 let currentFavoriteComparison = null;
 let activeForecastDetail = null;
 let activeTemperatureMetric = "mean";
+let activeChartMetric = "temperature";
 let lastNominatimRequestAt = 0;
 let nominatimRequestQueue = Promise.resolve();
 let latestWeatherRequestId = 0;
@@ -328,6 +469,11 @@ let activeWeatherController = null;
 let activeLocationRequestId = 0;
 let activeLocationWatchId = null;
 let activeLocationTimerId = null;
+let radarData = null;
+let radarLayerType = "radar";
+let radarFrameIndex = 0;
+let radarPlayTimer = null;
+let radarState = { lat: 30.0444, lon: 31.2357, centerLat: 30.0444, centerLon: 31.2357, zoom: 7 };
 const reverseLocationCache = new Map();
 const placeSearchCache = new Map();
 
@@ -656,11 +802,41 @@ function svgElement(name, attributes = {}, text = "") {
 
 function renderTemperatureChart(hourly) {
   const currentTime = currentSnapshot.weather.current.time;
-  const values = hourly.time
-    .map((time, index) => ({ time, temperature: hourly.temperature_2m[index] }))
-    .filter((point) => point.time >= currentTime && Number.isFinite(point.temperature))
+  const upcoming = hourly.time
+    .map((time, index) => ({
+      time,
+      temperature: hourly.temperature_2m[index],
+      rain: hourly.precipitation_probability?.[index] ?? 0,
+      wind: hourly.wind_speed_10m?.[index] ?? 0,
+      uv: hourly.uv_index?.[index] ?? 0,
+    }))
+    .filter((point) => point.time >= currentTime)
     .slice(0, 24);
 
+  const metricExtract = {
+    temperature: (point) => point.temperature,
+    rain: (point) => point.rain,
+    wind: (point) => (useFahrenheit ? point.wind / 1.60934 : point.wind),
+    uv: (point) => point.uv,
+  };
+  const metricFormat = {
+    temperature: (val) => toTemperature(val),
+    rain: (val) => `${Math.round(val)}%`,
+    wind: (val) => `${Math.round(val)} ${t(useFahrenheit ? "windMile" : "windKm")}`,
+    uv: (val) => `${Math.round(val * 10) / 10}`,
+  };
+  const metricColors = {
+    temperature: "#f8cc72",
+    rain: "#6bb9ff",
+    wind: "#7ce0c3",
+    uv: "#ff9b6a",
+  };
+
+  const values = upcoming
+    .map((point) => ({ time: point.time, value: metricExtract[activeChartMetric](point) }))
+    .filter((point) => Number.isFinite(point.value));
+
+  elements.chartTooltip.hidden = true;
   if (values.length < 2) {
     elements.temperatureChart.replaceChildren(Object.assign(document.createElement("p"), {
       className: "empty-state",
@@ -671,57 +847,115 @@ function renderTemperatureChart(hourly) {
 
   const width = 760;
   const height = 220;
-  const left = 44;
-  const right = 18;
-  const top = 20;
+  const left = 54;
+  const right = 20;
+  const top = 22;
   const bottom = 38;
-  const min = Math.min(...values.map((point) => point.temperature));
-  const max = Math.max(...values.map((point) => point.temperature));
+  const min = activeChartMetric === "rain" || activeChartMetric === "uv" ? 0 : Math.min(...values.map((p) => p.value));
+  const rawMax = Math.max(...values.map((p) => p.value));
+  const max = activeChartMetric === "rain" ? Math.max(100, rawMax) : rawMax;
   const range = max - min || 1;
+  const color = metricColors[activeChartMetric];
+
   const points = values.map((point, index) => ({
     ...point,
     x: left + (index / (values.length - 1)) * (width - left - right),
-    y: top + ((max - point.temperature) / range) * (height - top - bottom),
+    y: top + ((max - point.value) / range) * (height - top - bottom),
   }));
-  const pointList = points.map((point) => `${point.x},${point.y}`).join(" ");
+
+  const buildSmoothPath = (pts) => {
+    if (pts.length < 2) return "";
+    let d = `M ${pts[0].x},${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const p0 = pts[i === 0 ? 0 : i - 1];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+    }
+    return d;
+  };
+
+  const linePath = buildSmoothPath(points);
+  const areaPath = `${linePath} L ${points[points.length - 1].x},${height - bottom} L ${points[0].x},${height - bottom} Z`;
+  const formatter = metricFormat[activeChartMetric];
+
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     role: "img",
-    "aria-label": t("chartLabel", { min: toTemperature(min), max: toTemperature(max) }),
+    "aria-label": t("chartLabel", { min: formatter(min), max: formatter(max) }),
     preserveAspectRatio: "none",
   });
   const defs = svgElement("defs");
   const gradient = svgElement("linearGradient", { id: "temperature-gradient", x1: "0", x2: "0", y1: "0", y2: "1" });
   gradient.append(
-    svgElement("stop", { offset: "0%", "stop-color": "#f8cc72", "stop-opacity": ".28" }),
-    svgElement("stop", { offset: "100%", "stop-color": "#f8cc72", "stop-opacity": "0" }),
+    svgElement("stop", { offset: "0%", "stop-color": color, "stop-opacity": ".3" }),
+    svgElement("stop", { offset: "100%", "stop-color": color, "stop-opacity": "0" }),
   );
   defs.append(gradient);
   svg.append(defs);
 
   for (let tick = 0; tick <= 2; tick += 1) {
     const y = top + ((height - top - bottom) / 2) * tick;
-    const temperature = max - (range / 2) * tick;
+    const val = max - (range / 2) * tick;
     svg.append(
       svgElement("line", { x1: left, x2: width - right, y1: y, y2: y, class: "chart-grid" }),
-      svgElement("text", { x: left - 10, y: y + 4, class: "chart-axis-label", "text-anchor": "end" }, toTemperature(temperature)),
+      svgElement("text", { x: left - 10, y: y + 4, class: "chart-axis-label", "text-anchor": "end" }, formatter(val)),
     );
   }
 
-  const area = `${left},${height - bottom} ${pointList} ${width - right},${height - bottom}`;
   svg.append(
-    svgElement("polygon", { points: area, fill: "url(#temperature-gradient)" }),
-    svgElement("polyline", { points: pointList, class: "chart-line" }),
+    svgElement("path", { d: areaPath, fill: "url(#temperature-gradient)" }),
+    svgElement("path", { d: linePath, class: "chart-line", style: `stroke: ${color}` }),
   );
 
   const labelIndices = [...new Set([0, Math.round((values.length - 1) / 3), Math.round(((values.length - 1) * 2) / 3), values.length - 1])];
   for (const index of labelIndices) {
     const point = points[index];
     svg.append(
-      svgElement("circle", { cx: point.x, cy: point.y, r: 4, class: "chart-point" }),
+      svgElement("circle", { cx: point.x, cy: point.y, r: 4, class: "chart-point", style: `fill: ${color}` }),
       svgElement("text", { x: point.x, y: height - 11, class: "chart-time-label", "text-anchor": "middle" }, formatHour(point.time)),
     );
   }
+
+  const guideLine = svgElement("line", { x1: 0, x2: 0, y1: top, y2: height - bottom, class: "chart-guide", visibility: "hidden" });
+  const hoverDot = svgElement("circle", { cx: 0, cy: 0, r: 6, class: "chart-point", style: `fill: ${color}`, visibility: "hidden" });
+  svg.append(guideLine, hoverDot);
+
+  const handlePointer = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width) return;
+    const svgX = ((clientX - rect.left) / rect.width) * width;
+    let nearest = points[0];
+    let bestDist = Infinity;
+    for (const pt of points) {
+      const dist = Math.abs(pt.x - svgX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        nearest = pt;
+      }
+    }
+    guideLine.setAttribute("x1", nearest.x);
+    guideLine.setAttribute("x2", nearest.x);
+    guideLine.setAttribute("visibility", "visible");
+    hoverDot.setAttribute("cx", nearest.x);
+    hoverDot.setAttribute("cy", nearest.y);
+    hoverDot.setAttribute("visibility", "visible");
+    elements.chartTooltip.textContent = `${formatHour(nearest.time)} · ${formatter(nearest.value)}`;
+    elements.chartTooltip.hidden = false;
+  };
+
+  svg.addEventListener("pointermove", (e) => handlePointer(e.clientX));
+  svg.addEventListener("pointerdown", (e) => handlePointer(e.clientX));
+  svg.addEventListener("pointerleave", () => {
+    guideLine.setAttribute("visibility", "hidden");
+    hoverDot.setAttribute("visibility", "hidden");
+    elements.chartTooltip.hidden = true;
+  });
 
   elements.temperatureChart.replaceChildren(svg);
 }
@@ -1061,9 +1295,384 @@ function renderHourly(hourly) {
   }));
 }
 
+function windDirectionLabel(degrees) {
+  if (!Number.isFinite(degrees)) return "";
+  const dirs = ["dirN", "dirNE", "dirE", "dirSE", "dirS", "dirSW", "dirW", "dirNW"];
+  const index = Math.round((((degrees % 360) + 360) % 360) / 45) % 8;
+  return t(dirs[index]);
+}
+
+function formatVisibility(meters) {
+  if (!Number.isFinite(meters)) return t("notAvailable");
+  if (meters >= 1000) return `${(meters / 1000).toFixed(meters >= 10000 ? 0 : 1)} ${t("kmUnit")}`;
+  return `${Math.round(meters)} ${t("meterUnit")}`;
+}
+
+function weatherConditionMood(code, isDay) {
+  if (code >= 95) return "storm";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain";
+  if (code === 45 || code === 48) return "fog";
+  if (code >= 2 && code <= 3) return "cloudy";
+  return isDay === 0 ? "clear-night" : "clear-day";
+}
+
+function renderWeatherAlert(snapshot) {
+  const { current, hourly } = snapshot.weather;
+  const aqi = snapshot.air?.current?.us_aqi;
+  const maxRainNext24 = Math.max(...(hourly.precipitation_probability || []).slice(0, 24).filter(Number.isFinite), 0);
+  let alert = null;
+
+  if (current.weather_code >= 95) {
+    alert = { severity: "critical", badge: "⛈️", title: t("alertStormTitle"), text: t("alertStormText") };
+  } else if (current.temperature_2m >= 40) {
+    alert = { severity: "critical", badge: "🔥", title: t("alertHeatTitle"), text: t("alertHeatText") };
+  } else if (current.temperature_2m <= 2) {
+    alert = { severity: "advisory", badge: "❄️", title: t("alertColdTitle"), text: t("alertColdText") };
+  } else if ((current.wind_gusts_10m ?? current.wind_speed_10m) >= 50) {
+    alert = { severity: "advisory", badge: "💨", title: t("alertWindTitle"), text: t("alertWindText") };
+  } else if (Number.isFinite(aqi) && aqi > 150) {
+    alert = { severity: "critical", badge: "😷", title: t("alertAqiTitle"), text: t("alertAqiText") };
+  } else if (Number.isFinite(current.visibility) && current.visibility < 1000) {
+    alert = { severity: "advisory", badge: "🌫️", title: t("alertFogTitle"), text: t("alertFogText") };
+  } else if (maxRainNext24 >= 85 && current.weather_code >= 63) {
+    alert = { severity: "advisory", badge: "🌧️", title: t("alertWindTitle"), text: t("rainAdvice", { chance: Math.round(maxRainNext24) }) };
+  }
+
+  if (!alert) {
+    elements.weatherAlert.hidden = true;
+    return;
+  }
+  elements.weatherAlert.hidden = false;
+  elements.weatherAlert.dataset.severity = alert.severity;
+  elements.alertBadge.textContent = alert.badge;
+  elements.alertTitle.textContent = alert.title;
+  elements.alertText.textContent = alert.text;
+}
+
+function getMoonDetails(dateIso) {
+  const date = dateIso ? new Date(`${dateIso.slice(0, 10)}T12:00:00Z`) : new Date();
+  const synodicMonth = 29.53058867;
+  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const daysSince = (date.getTime() - knownNewMoon) / 86400000;
+  const age = ((daysSince % synodicMonth) + synodicMonth) % synodicMonth;
+  const phaseRatio = age / synodicMonth;
+  const illumination = Math.round(((1 - Math.cos(phaseRatio * 2 * Math.PI)) / 2) * 100);
+
+  let icon = "🌑";
+  let key = "moonNew";
+  if (phaseRatio < 0.0625 || phaseRatio >= 0.9375) { icon = "🌑"; key = "moonNew"; }
+  else if (phaseRatio < 0.1875) { icon = "🌒"; key = "moonWaxCrescent"; }
+  else if (phaseRatio < 0.3125) { icon = "🌓"; key = "moonFirstQuarter"; }
+  else if (phaseRatio < 0.4375) { icon = "🌔"; key = "moonWaxGibbous"; }
+  else if (phaseRatio < 0.5625) { icon = "🌕"; key = "moonFull"; }
+  else if (phaseRatio < 0.6875) { icon = "🌖"; key = "moonWanGibbous"; }
+  else if (phaseRatio < 0.8125) { icon = "🌗"; key = "moonLastQuarter"; }
+  else { icon = "🌘"; key = "moonWanCrescent"; }
+
+  return { icon, name: t(key), illumination, age: Math.round(age) };
+}
+
+function renderSolarAndMoon(snapshot) {
+  const { current, daily } = snapshot.weather;
+  const sunriseStr = daily.sunrise?.[0];
+  const sunsetStr = daily.sunset?.[0];
+  elements.sunrise.textContent = sunriseStr ? formatHour(sunriseStr) : "--:--";
+  elements.sunset.textContent = sunsetStr ? formatHour(sunsetStr) : "--:--";
+
+  const parseMinutes = (iso) => {
+    if (!iso || iso.length < 16) return null;
+    return Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16));
+  };
+  const srMin = parseMinutes(sunriseStr);
+  const ssMin = parseMinutes(sunsetStr);
+  const nowMin = parseMinutes(current.time);
+
+  let progress = 0.5;
+  if (Number.isFinite(srMin) && Number.isFinite(ssMin) && ssMin > srMin) {
+    const totalMin = ssMin - srMin;
+    elements.daylightDuration.textContent = t("hoursMinutes", {
+      h: Math.floor(totalMin / 60),
+      m: totalMin % 60,
+    });
+    if (Number.isFinite(nowMin)) {
+      if (nowMin >= srMin && nowMin <= ssMin) {
+        progress = (nowMin - srMin) / totalMin;
+        const rem = ssMin - nowMin;
+        elements.daylightRemaining.textContent = t("untilSunset", {
+          time: t("hoursMinutes", { h: Math.floor(rem / 60), m: rem % 60 }),
+        });
+      } else {
+        progress = nowMin < srMin ? 0 : 1;
+        elements.daylightRemaining.textContent = t("untilSunrise", { sunrise: formatHour(sunriseStr) });
+      }
+    }
+  } else {
+    elements.daylightDuration.textContent = "--";
+    elements.daylightRemaining.textContent = "--";
+  }
+
+  const w = 320;
+  const h = 84;
+  const padX = 20;
+  const horizonY = 68;
+  const rx = (w - padX * 2) / 2;
+  const ry = 54;
+  const cx = w / 2;
+  const angle = Math.PI * (1 - progress);
+  const sunX = cx + rx * Math.cos(angle);
+  const sunY = horizonY - ry * Math.sin(angle);
+
+  const svg = svgElement("svg", { viewBox: `0 0 ${w} ${h}` });
+  svg.append(
+    svgElement("line", { x1: 8, x2: w - 8, y1: horizonY, y2: horizonY, stroke: "rgba(215,225,255,.18)", "stroke-width": 1.2 }),
+    svgElement("path", {
+      d: `M ${padX},${horizonY} A ${rx},${ry} 0 0 1 ${w - padX},${horizonY}`,
+      fill: "none",
+      stroke: "rgba(248,204,114,.28)",
+      "stroke-width": 2,
+      "stroke-dasharray": "4 4",
+    }),
+  );
+  if (progress > 0 && progress < 1) {
+    const largeArc = 0;
+    svg.append(
+      svgElement("path", {
+        d: `M ${padX},${horizonY} A ${rx},${ry} 0 ${largeArc} 1 ${sunX},${sunY}`,
+        fill: "none",
+        stroke: "#f8cc72",
+        "stroke-width": 2.5,
+      }),
+      svgElement("circle", { cx: sunX, cy: sunY, r: 9, fill: "rgba(248,204,114,.24)" }),
+      svgElement("circle", { cx: sunX, cy: sunY, r: 5, fill: "#ffd76a", stroke: "#fff", "stroke-width": 1.5 }),
+    );
+  }
+  elements.solarArcVisual.replaceChildren(svg);
+
+  const moon = getMoonDetails(current.time);
+  elements.moonIcon.textContent = moon.icon;
+  elements.moonPhase.textContent = moon.name;
+  elements.moonIllumination.textContent = `${moon.illumination}%`;
+  elements.moonAge.textContent = t("moonAgeText", { days: moon.age });
+}
+
+function renderLifestyle(snapshot) {
+  const { current, hourly } = snapshot.weather;
+  const aqi = snapshot.air?.current?.us_aqi ?? 30;
+  const feels = current.apparent_temperature ?? current.temperature_2m;
+  const rainChance = Math.max(...(hourly.precipitation_probability || []).slice(0, 8).filter(Number.isFinite), 0);
+  const rainSuffix = rainChance >= 40 ? t("wearRainSuffix") : "";
+
+  if (feels <= 12) {
+    elements.wearAdvice.textContent = t("wearCold");
+    elements.wearDetail.textContent = t("wearColdDesc") + rainSuffix;
+  } else if (feels <= 20) {
+    elements.wearAdvice.textContent = t("wearCool");
+    elements.wearDetail.textContent = t("wearCoolDesc") + rainSuffix;
+  } else if (feels <= 29) {
+    elements.wearAdvice.textContent = t("wearMild");
+    elements.wearDetail.textContent = t("wearMildDesc") + rainSuffix;
+  } else {
+    elements.wearAdvice.textContent = t("wearHot");
+    elements.wearDetail.textContent = t("wearHotDesc") + rainSuffix;
+  }
+
+  if (current.weather_code >= 80 || aqi > 150 || feels >= 38 || feels <= 3 || current.wind_speed_10m >= 40) {
+    elements.sportAdvice.textContent = t("sportPoor");
+    elements.sportDetail.textContent = t("sportPoorDesc");
+  } else if (rainChance >= 40 || feels >= 31 || current.uv_index >= 7 || aqi > 100) {
+    elements.sportAdvice.textContent = t("sportFair");
+    elements.sportDetail.textContent = t("sportFairDesc");
+  } else {
+    elements.sportAdvice.textContent = t("sportGreat");
+    elements.sportDetail.textContent = t("sportGreatDesc");
+  }
+
+  const vis = current.visibility ?? 10000;
+  if (vis < 2000 || current.weather_code === 45 || current.weather_code === 48) {
+    elements.driveAdvice.textContent = t("driveFog");
+    elements.driveDetail.textContent = t("driveFogDesc");
+  } else if (current.weather_code >= 55 || (current.wind_gusts_10m ?? 0) >= 45) {
+    elements.driveAdvice.textContent = t("driveCaution");
+    elements.driveDetail.textContent = t("driveCautionDesc");
+  } else {
+    elements.driveAdvice.textContent = t("driveClear");
+    elements.driveDetail.textContent = t("driveClearDesc");
+  }
+
+  if (aqi <= 50) {
+    elements.breathAdvice.textContent = t("breathGood");
+    elements.breathDetail.textContent = t("breathGoodDesc");
+  } else if (aqi <= 100) {
+    elements.breathAdvice.textContent = t("breathMod");
+    elements.breathDetail.textContent = t("breathModDesc");
+  } else {
+    elements.breathAdvice.textContent = t("breathPoor");
+    elements.breathDetail.textContent = t("breathPoorDesc");
+  }
+}
+
+function renderAqiBreakdown(air) {
+  const cur = air?.current;
+  const usAqi = cur?.us_aqi;
+  if (!Number.isFinite(usAqi)) {
+    elements.aqiScore.textContent = "--";
+    elements.aqiCategory.textContent = t("notAvailable");
+    elements.aqiMarker.style.left = "0%";
+    elements.aqiPm25.textContent = "--";
+    elements.aqiPm10.textContent = "--";
+    elements.aqiO3.textContent = "--";
+    elements.aqiNo2.textContent = "--";
+    elements.aqiEu.textContent = "--";
+    return;
+  }
+
+  const level = usAqi <= 50 ? "good"
+    : usAqi <= 100 ? "moderate"
+      : usAqi <= 150 ? "sensitiveUnhealthy"
+        : usAqi <= 200 ? "unhealthy"
+          : usAqi <= 300 ? "veryUnhealthy" : "hazardous";
+  elements.aqiScore.textContent = Math.round(usAqi);
+  elements.aqiCategory.textContent = t(level);
+  const clampedPct = Math.min(100, Math.max(2, (usAqi / 300) * 100));
+  elements.aqiMarker.style.left = `${clampedPct}%`;
+
+  const fmtUg = (v) => (Number.isFinite(v) ? `${v.toFixed(1)} µg/m³` : "--");
+  elements.aqiPm25.textContent = fmtUg(cur.pm2_5);
+  elements.aqiPm10.textContent = fmtUg(cur.pm10);
+  elements.aqiO3.textContent = fmtUg(cur.ozone);
+  elements.aqiNo2.textContent = fmtUg(cur.nitrogen_dioxide);
+  elements.aqiEu.textContent = Number.isFinite(cur.european_aqi) ? Math.round(cur.european_aqi) : "--";
+}
+
+function latLonToWorldPixel(lat, lon, zoom) {
+  const scale = 256 * (2 ** zoom);
+  const x = ((lon + 180) / 360) * scale;
+  const latRad = (lat * Math.PI) / 180;
+  const y = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * scale;
+  return { x, y };
+}
+
+function worldPixelToLatLon(px, py, zoom) {
+  const scale = 256 * (2 ** zoom);
+  const lon = (px / scale) * 360 - 180;
+  const n = Math.PI - (2 * Math.PI * py) / scale;
+  const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+  return { lat: Math.max(-85, Math.min(85, lat)), lon };
+}
+
+function renderRadarTiles() {
+  const viewport = elements.radarViewport;
+  const width = viewport.clientWidth || 640;
+  const height = viewport.clientHeight || 310;
+  const { centerLat, centerLon, lat, lon, zoom } = radarState;
+  const centerPx = latLonToWorldPixel(centerLat, centerLon, zoom);
+  const originX = centerPx.x - width / 2;
+  const originY = centerPx.y - height / 2;
+
+  const maxTile = 2 ** zoom;
+  const minTx = Math.floor(originX / 256);
+  const maxTx = Math.floor((originX + width) / 256);
+  const minTy = Math.max(0, Math.floor(originY / 256));
+  const maxTy = Math.min(maxTile - 1, Math.floor((originY + height) / 256));
+
+  const baseFrag = document.createDocumentFragment();
+  const overlayFrag = document.createDocumentFragment();
+
+  const frames = radarLayerType === "satellite"
+    ? (radarData?.satellite?.infrared || [])
+    : (radarData?.radar?.past || []);
+  const activeFrame = frames[radarFrameIndex];
+
+  for (let ty = minTy; ty <= maxTy; ty += 1) {
+    for (let tx = minTx; tx <= maxTx; tx += 1) {
+      const wrappedTx = ((tx % maxTile) + maxTile) % maxTile;
+      const left = tx * 256 - originX;
+      const top = ty * 256 - originY;
+
+      const baseImg = document.createElement("img");
+      baseImg.src = `https://tile.openstreetmap.org/${zoom}/${wrappedTx}/${ty}.png`;
+      baseImg.alt = "";
+      baseImg.loading = "lazy";
+      baseImg.style.left = `${left}px`;
+      baseImg.style.top = `${top}px`;
+      baseFrag.append(baseImg);
+
+      if (radarData?.host && activeFrame?.path) {
+        const overImg = document.createElement("img");
+        const scheme = radarLayerType === "satellite" ? "0/0_0" : "2/1_1";
+        overImg.src = `${radarData.host}${activeFrame.path}/256/${zoom}/${wrappedTx}/${ty}/${scheme}.png`;
+        overImg.alt = "";
+        overImg.style.left = `${left}px`;
+        overImg.style.top = `${top}px`;
+        overlayFrag.append(overImg);
+      }
+    }
+  }
+
+  elements.radarTilesBase.replaceChildren(baseFrag);
+  elements.radarTilesOverlay.replaceChildren(overlayFrag);
+
+  const pinPx = latLonToWorldPixel(lat, lon, zoom);
+  const pinLeft = pinPx.x - originX;
+  const pinTop = pinPx.y - originY;
+  elements.radarPin.style.left = `${pinLeft}px`;
+  elements.radarPin.style.top = `${pinTop}px`;
+}
+
+function updateRadarFrameUi() {
+  const frames = radarLayerType === "satellite"
+    ? (radarData?.satellite?.infrared || [])
+    : (radarData?.radar?.past || []);
+  if (!frames.length) {
+    elements.radarScrubber.max = "0";
+    elements.radarScrubber.value = "0";
+    elements.radarTime.textContent = "--:--";
+    return;
+  }
+  radarFrameIndex = Math.max(0, Math.min(radarFrameIndex, frames.length - 1));
+  elements.radarScrubber.max = String(frames.length - 1);
+  elements.radarScrubber.value = String(radarFrameIndex);
+  const frameTime = new Date(frames[radarFrameIndex].time * 1000);
+  const locale = currentLanguage === "en" ? "en-US" : "ar";
+  elements.radarTime.textContent = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(frameTime);
+  renderRadarTiles();
+}
+
+async function ensureRadarData() {
+  if (radarData) {
+    updateRadarFrameUi();
+    return;
+  }
+  try {
+    const res = await fetch("https://api.rainviewer.com/public/weather-maps.json");
+    if (!res.ok) throw new Error("Radar metadata failed");
+    radarData = await res.json();
+    const frames = radarLayerType === "satellite"
+      ? (radarData?.satellite?.infrared || [])
+      : (radarData?.radar?.past || []);
+    radarFrameIndex = Math.max(0, frames.length - 1);
+    updateRadarFrameUi();
+  } catch (error) {
+    console.warn("Could not load RainViewer radar data.", error);
+    elements.radarTime.textContent = "--:--";
+    renderRadarTiles();
+  }
+}
+
 function renderDaily(daily) {
+  const validMins = daily.temperature_2m_min.filter(Number.isFinite);
+  const validMaxs = daily.temperature_2m_max.filter(Number.isFinite);
+  const weekMin = validMins.length ? Math.min(...validMins) : 0;
+  const weekMax = validMaxs.length ? Math.max(...validMaxs) : 40;
+  const weekSpan = weekMax - weekMin || 1;
+
   elements.daily.replaceChildren(...daily.time.map((date, index) => {
     const [description, icon] = getWeather(daily.weather_code[index]);
+    const dayMin = daily.temperature_2m_min[index];
+    const dayMax = daily.temperature_2m_max[index];
+    const startPct = Number.isFinite(dayMin) ? Math.max(0, Math.min(100, ((dayMin - weekMin) / weekSpan) * 100)) : 0;
+    const endPct = Number.isFinite(dayMax) ? Math.max(startPct + 6, Math.min(100, ((dayMax - weekMin) / weekSpan) * 100)) : 100;
+
     const row = document.createElement("button");
     row.type = "button";
     row.className = "daily-row";
@@ -1071,8 +1680,9 @@ function renderDaily(daily) {
       <span class="daily-day">${formatDay(date, index)}</span>
       <span class="daily-condition"><span aria-hidden="true">${icon}</span><span>${description}</span></span>
       <span class="daily-range">
-        <strong class="daily-high">${toTemperature(daily.temperature_2m_max[index])}</strong>
-        <span class="daily-low">${toTemperature(daily.temperature_2m_min[index])}</span>
+        <span class="daily-low">${toTemperature(dayMin)}</span>
+        <span class="daily-bar-track" aria-hidden="true"><span class="daily-bar-fill" style="left:${startPct.toFixed(1)}%;width:${(endPct - startPct).toFixed(1)}%"></span></span>
+        <strong class="daily-high">${toTemperature(dayMax)}</strong>
       </span>
       <span class="daily-rain">☂ ${daily.precipitation_probability_max[index] ?? 0}%</span>
     `;
@@ -1089,6 +1699,7 @@ function renderWeather(snapshot, offline = false) {
   const unit = temperatureUnit();
   const aqi = snapshot.air?.current?.us_aqi;
 
+  elements.weatherCard.dataset.condition = weatherConditionMood(current.weather_code, current.is_day);
   elements.location.textContent = displayLocationName(snapshot.location);
   elements.description.textContent = description;
   elements.symbol.textContent = icon;
@@ -1097,11 +1708,18 @@ function renderWeather(snapshot, offline = false) {
   elements.feelsLike.textContent = `${toTemperature(current.apparent_temperature)}${unit.replace("°", "")}`;
   elements.humidity.textContent = `${Math.round(current.relative_humidity_2m)}%`;
   elements.wind.textContent = formatWind(current.wind_speed_10m);
+  const windDir = windDirectionLabel(current.wind_direction_10m);
+  const gustPart = Number.isFinite(current.wind_gusts_10m) && current.wind_gusts_10m > current.wind_speed_10m + 4
+    ? t("gustsShort", { speed: formatWind(current.wind_gusts_10m) })
+    : "";
+  elements.windMeta.textContent = [windDir, gustPart].filter(Boolean).join(" · ");
   elements.airQuality.textContent = airQualityLabel(aqi);
   elements.pressure.textContent = `${Math.round(current.surface_pressure)} hPa`;
   elements.uvIndex.textContent = uvIndexLabel(current.uv_index);
-  elements.sunrise.textContent = formatHour(snapshot.weather.daily.sunrise[0]);
-  elements.sunset.textContent = formatHour(snapshot.weather.daily.sunset[0]);
+  elements.visibility.textContent = formatVisibility(current.visibility);
+  elements.dewPoint.textContent = Number.isFinite(current.dew_point_2m) ? `${toTemperature(current.dew_point_2m)}${unit.replace("°", "")}` : "--";
+  elements.cloudCover.textContent = Number.isFinite(current.cloud_cover) ? `${Math.round(current.cloud_cover)}%` : "--";
+
   const locale = currentLanguage === "en" ? "en-US" : "ar";
   elements.updatedAt.textContent = offline
     ? t("lastUpdated", { time: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(snapshot.savedAt)) })
@@ -1109,12 +1727,24 @@ function renderWeather(snapshot, offline = false) {
   elements.offlineNote.textContent = offline ? t("offlineSaved") : t("offlineAuto");
   updateFavoriteButton();
   elements.shareWeather.disabled = false;
+
+  renderWeatherAlert(snapshot);
+  renderSolarAndMoon(snapshot);
+  renderLifestyle(snapshot);
+  renderAqiBreakdown(snapshot.air);
   renderHourly(snapshot.weather.hourly);
   renderDaily(snapshot.weather.daily);
   renderTemperatureChart(snapshot.weather.hourly);
   renderInsights(snapshot);
   renderRainOutlook(snapshot.weather.hourly);
   renderOutdoorWindow(snapshot.weather.hourly);
+
+  radarState.lat = snapshot.location.latitude;
+  radarState.lon = snapshot.location.longitude;
+  radarState.centerLat = snapshot.location.latitude;
+  radarState.centerLon = snapshot.location.longitude;
+  ensureRadarData();
+
   if (elements.forecastDialog.open) renderForecastDetail();
 }
 
@@ -1248,10 +1878,10 @@ async function loadWeather(location, locationNameUnavailable = false, fromGeoloc
   forecastUrl.search = new URLSearchParams({
     latitude: location.latitude,
     longitude: location.longitude,
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,surface_pressure,uv_index",
-    hourly: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,uv_index",
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,uv_index,cloud_cover,visibility,dew_point_2m",
+    hourly: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,visibility,cloud_cover",
     minutely_15: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,weather_code",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max",
     timezone: "auto",
     forecast_days: "14",
   });
@@ -1260,7 +1890,7 @@ async function loadWeather(location, locationNameUnavailable = false, fromGeoloc
   airUrl.search = new URLSearchParams({
     latitude: location.latitude,
     longitude: location.longitude,
-    current: "us_aqi,pm2_5,pm10",
+    current: "us_aqi,european_aqi,pm2_5,pm10,nitrogen_dioxide,ozone",
     timezone: "auto",
   });
 
@@ -1274,6 +1904,12 @@ async function loadWeather(location, locationNameUnavailable = false, fromGeoloc
 
     if (!weather.current || !weather.hourly || !weather.daily) {
       throw new Error(t("weatherIncomplete"));
+    }
+
+    try {
+      localStorage.setItem(LAST_LOCATION_KEY, JSON.stringify(location));
+    } catch {
+      // Ignore storage error
     }
 
     const snapshot = {
@@ -1510,6 +2146,88 @@ elements.metricButtons.forEach((button) => {
     activeTemperatureMetric = button.dataset.temperatureMetric;
     renderForecastDetail();
   });
+});
+
+elements.chartMetricButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeChartMetric = button.dataset.chartMetric;
+    elements.chartMetricButtons.forEach((b) => b.classList.toggle("is-active", b === button));
+    if (currentSnapshot) renderTemperatureChart(currentSnapshot.weather.hourly);
+  });
+});
+
+elements.radarLayerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    radarLayerType = button.dataset.radarLayer;
+    elements.radarLayerButtons.forEach((b) => b.classList.toggle("is-active", b === button));
+    const frames = radarLayerType === "satellite"
+      ? (radarData?.satellite?.infrared || [])
+      : (radarData?.radar?.past || []);
+    radarFrameIndex = Math.max(0, frames.length - 1);
+    updateRadarFrameUi();
+  });
+});
+
+elements.radarZoomIn.addEventListener("click", () => {
+  radarState.zoom = Math.min(10, radarState.zoom + 1);
+  renderRadarTiles();
+});
+elements.radarZoomOut.addEventListener("click", () => {
+  radarState.zoom = Math.max(4, radarState.zoom - 1);
+  renderRadarTiles();
+});
+elements.radarRecenter.addEventListener("click", () => {
+  radarState.centerLat = radarState.lat;
+  radarState.centerLon = radarState.lon;
+  renderRadarTiles();
+});
+elements.radarScrubber.addEventListener("input", () => {
+  radarFrameIndex = Number(elements.radarScrubber.value) || 0;
+  updateRadarFrameUi();
+});
+elements.radarPlay.addEventListener("click", () => {
+  if (radarPlayTimer) {
+    clearInterval(radarPlayTimer);
+    radarPlayTimer = null;
+    elements.radarPlay.textContent = "▶";
+    elements.radarPlay.setAttribute("aria-label", t("radarPlay"));
+    return;
+  }
+  const frames = radarLayerType === "satellite"
+    ? (radarData?.satellite?.infrared || [])
+    : (radarData?.radar?.past || []);
+  if (!frames.length) return;
+  elements.radarPlay.textContent = "❚❚";
+  elements.radarPlay.setAttribute("aria-label", t("radarPause"));
+  radarPlayTimer = setInterval(() => {
+    radarFrameIndex = (radarFrameIndex + 1) % frames.length;
+    updateRadarFrameUi();
+  }, 650);
+});
+
+let radarDragStart = null;
+elements.radarViewport.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button")) return;
+  radarDragStart = {
+    x: e.clientX,
+    y: e.clientY,
+    px: latLonToWorldPixel(radarState.centerLat, radarState.centerLon, radarState.zoom),
+  };
+  elements.radarViewport.setPointerCapture(e.pointerId);
+});
+elements.radarViewport.addEventListener("pointermove", (e) => {
+  if (!radarDragStart) return;
+  const dx = e.clientX - radarDragStart.x;
+  const dy = e.clientY - radarDragStart.y;
+  const nextCenter = worldPixelToLatLon(radarDragStart.px.x - dx, radarDragStart.px.y - dy, radarState.zoom);
+  radarState.centerLat = nextCenter.lat;
+  radarState.centerLon = nextCenter.lon;
+  renderRadarTiles();
+});
+elements.radarViewport.addEventListener("pointerup", () => { radarDragStart = null; });
+elements.radarViewport.addEventListener("pointercancel", () => { radarDragStart = null; });
+window.addEventListener("resize", () => {
+  if (currentSnapshot) renderRadarTiles();
 });
 
 elements.unitButton.addEventListener("click", () => {

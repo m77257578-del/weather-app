@@ -7,12 +7,12 @@
     <meta id="page-description" name="description" content="تابع حالة الطقس الآن وتوقعات الأيام القادمة في مدينتك.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="الطقس حولك">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./icon-192.png">
-    <link rel="stylesheet" href="./style.css?v=17">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="stylesheet" href="/style.css">
     <title>الطقس حولك</title>
-    <script src="./app.js?v=16" defer></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
     <div class="page-shell">
@@ -117,7 +117,15 @@
 
         <p class="status-message" id="status-message" role="status" aria-live="polite" data-i18n="loadingWeather">جارٍ تحميل الطقس...</p>
 
-        <section class="weather-card" aria-labelledby="weather-location">
+        <section class="weather-alert" id="weather-alert" aria-live="polite" hidden>
+          <span class="alert-badge" id="alert-badge">⚠</span>
+          <div class="alert-body">
+            <strong id="alert-title"></strong>
+            <p id="alert-text"></p>
+          </div>
+        </section>
+
+        <section class="weather-card" id="weather-card" aria-labelledby="weather-location">
           <div class="card-glow" aria-hidden="true"></div>
           <div class="weather-main">
             <div class="weather-heading">
@@ -149,6 +157,7 @@
               <span class="detail-icon" aria-hidden="true">🌬️</span>
               <span class="detail-label" data-i18n="wind">الرياح</span>
               <strong id="wind">--</strong>
+              <span class="detail-sub" id="wind-meta"></span>
             </article>
             <article class="detail-tile">
               <span class="detail-icon" aria-hidden="true">🌿</span>
@@ -165,19 +174,71 @@
               <span class="detail-label" data-i18n="uvIndex">مؤشر UV</span>
               <strong id="uv-index">--</strong>
             </article>
+            <article class="detail-tile">
+              <span class="detail-icon" aria-hidden="true">👁️</span>
+              <span class="detail-label" data-i18n="visibility">الرؤية</span>
+              <strong id="visibility">--</strong>
+            </article>
+            <article class="detail-tile">
+              <span class="detail-icon" aria-hidden="true">💦</span>
+              <span class="detail-label" data-i18n="dewPoint">نقطة الندى</span>
+              <strong id="dew-point">--</strong>
+            </article>
+            <article class="detail-tile">
+              <span class="detail-icon" aria-hidden="true">☁️</span>
+              <span class="detail-label" data-i18n="cloudCover">الغيوم</span>
+              <strong id="cloud-cover">--</strong>
+            </article>
           </div>
         </section>
 
-        <section class="sun-times" aria-label="مواعيد الشمس" data-i18n-aria="sunTimes">
-          <article class="sun-time-card">
-            <span class="sun-time-icon" aria-hidden="true">🌅</span>
-            <span class="sun-time-label" data-i18n="sunrise">الشروق</span>
-            <strong id="sunrise">--:--</strong>
+        <section class="astronomy-grid" aria-label="الشمس والقمر" data-i18n-aria="astronomyAria">
+          <article class="solar-arc-card">
+            <div class="astro-header">
+              <div>
+                <p class="eyebrow" data-i18n="sunTrackerEyebrow">مسار الشمس اليوم</p>
+                <h2 data-i18n="sunTimes">مواعيد الشمس</h2>
+              </div>
+              <span class="astro-pill" id="daylight-remaining">--</span>
+            </div>
+            <div class="solar-arc-visual" id="solar-arc-visual" aria-hidden="true"></div>
+            <div class="solar-endpoints">
+              <div class="sun-endpoint">
+                <span class="sun-time-icon" aria-hidden="true">🌅</span>
+                <div>
+                  <span class="sun-time-label" data-i18n="sunrise">الشروق</span>
+                  <strong id="sunrise">--:--</strong>
+                </div>
+              </div>
+              <div class="sun-endpoint sun-duration-mid">
+                <span class="sun-time-label" data-i18n="daylightDuration">ساعات النهار</span>
+                <strong id="daylight-duration">--</strong>
+              </div>
+              <div class="sun-endpoint">
+                <span class="sun-time-icon" aria-hidden="true">🌇</span>
+                <div>
+                  <span class="sun-time-label" data-i18n="sunset">الغروب</span>
+                  <strong id="sunset">--:--</strong>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="sun-time-card">
-            <span class="sun-time-icon" aria-hidden="true">🌇</span>
-            <span class="sun-time-label" data-i18n="sunset">الغروب</span>
-            <strong id="sunset">--:--</strong>
+
+          <article class="moon-card">
+            <div class="astro-header">
+              <div>
+                <p class="eyebrow" data-i18n="moonEyebrow">التقويم القمري</p>
+                <h2 data-i18n="moonTitle">طور القمر</h2>
+              </div>
+              <span class="astro-pill" id="moon-illumination">--%</span>
+            </div>
+            <div class="moon-body">
+              <span class="moon-symbol" id="moon-icon" aria-hidden="true">🌓</span>
+              <div class="moon-meta">
+                <strong id="moon-phase">--</strong>
+                <span id="moon-age">--</span>
+              </div>
+            </div>
           </article>
         </section>
 
@@ -241,16 +302,137 @@
           <p class="outing-note" data-i18n="outingNote">ترشيح تقريبي من بيانات الطقس، وليس تحذيرًا رسميًا.</p>
         </section>
 
-        <section class="forecast-section chart-section" aria-labelledby="chart-title">
+        <section class="lifestyle-section" aria-labelledby="lifestyle-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow" data-i18n="weatherTrends">اتجاهات الطقس</p>
-              <h2 id="chart-title" data-i18n="chartTitle">منحنى الحرارة</h2>
+              <p class="eyebrow" data-i18n="lifestyleEyebrow">توصيات مخصصة لوقتك</p>
+              <h2 id="lifestyle-title" data-i18n="lifestyleTitle">اللبس والأنشطة اليومية</h2>
             </div>
-            <span class="section-note" data-i18n="nextHours">خلال الساعات القادمة</span>
+            <span class="section-note" data-i18n="lifestyleNote">محسوبة من الطقس وجودة الهواء</span>
           </div>
-          <div class="temperature-chart" id="temperature-chart" aria-live="polite">
-            <p class="empty-state" data-i18n="chartEmpty">سيظهر الرسم بعد تحميل البيانات.</p>
+          <div class="lifestyle-grid" id="lifestyle-grid">
+            <article class="lifestyle-card">
+              <span class="lifestyle-icon" aria-hidden="true">👕</span>
+              <span class="lifestyle-label" data-i18n="wearLabel">ماذا ترتدي</span>
+              <strong id="wear-advice">--</strong>
+              <p id="wear-detail">--</p>
+            </article>
+            <article class="lifestyle-card">
+              <span class="lifestyle-icon" aria-hidden="true">🏃</span>
+              <span class="lifestyle-label" data-i18n="sportLabel">الرياضة بالخارج</span>
+              <strong id="sport-advice">--</strong>
+              <p id="sport-detail">--</p>
+            </article>
+            <article class="lifestyle-card">
+              <span class="lifestyle-icon" aria-hidden="true">🚗</span>
+              <span class="lifestyle-label" data-i18n="driveLabel">القيادة والرؤية</span>
+              <strong id="drive-advice">--</strong>
+              <p id="drive-detail">--</p>
+            </article>
+            <article class="lifestyle-card">
+              <span class="lifestyle-icon" aria-hidden="true">🫁</span>
+              <span class="lifestyle-label" data-i18n="breathLabel">راحة التنفس</span>
+              <strong id="breath-advice">--</strong>
+              <p id="breath-detail">--</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="aqi-section" aria-labelledby="aqi-title">
+          <div class="aqi-header">
+            <div>
+              <p class="eyebrow" data-i18n="aqiEyebrow">تحليل الغلاف الجوي</p>
+              <h2 id="aqi-title" data-i18n="aqiTitle">تفاصيل جودة الهواء</h2>
+            </div>
+            <div class="aqi-score-pill" id="aqi-score-pill">
+              <strong id="aqi-score">--</strong>
+              <span id="aqi-category">--</span>
+            </div>
+          </div>
+          <div class="aqi-scale" aria-hidden="true">
+            <div class="aqi-scale-bar">
+              <span class="aqi-marker" id="aqi-marker"></span>
+            </div>
+          </div>
+          <div class="aqi-pollutants">
+            <article class="pollutant-tile">
+              <span>PM2.5</span>
+              <strong id="aqi-pm25">--</strong>
+            </article>
+            <article class="pollutant-tile">
+              <span>PM10</span>
+              <strong id="aqi-pm10">--</strong>
+            </article>
+            <article class="pollutant-tile">
+              <span>O₃</span>
+              <strong id="aqi-o3">--</strong>
+            </article>
+            <article class="pollutant-tile">
+              <span>NO₂</span>
+              <strong id="aqi-no2">--</strong>
+            </article>
+            <article class="pollutant-tile">
+              <span data-i18n="euAqi">المؤشر الأوروبي</span>
+              <strong id="aqi-eu">--</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="forecast-section radar-section" aria-labelledby="radar-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="radarEyebrow">خريطة حية للأمطار والسحب</p>
+              <h2 id="radar-title" data-i18n="radarTitle">رادار الطقس المباشر</h2>
+            </div>
+            <div class="radar-layer-tabs" role="group" aria-label="طبقة الخريطة" data-i18n-aria="radarLayerGroup">
+              <button type="button" class="is-active" data-radar-layer="radar" data-i18n="radarLayerRain">الأمطار</button>
+              <button type="button" data-radar-layer="satellite" data-i18n="radarLayerClouds">السحب</button>
+            </div>
+          </div>
+          <div class="radar-shell">
+            <div class="radar-viewport" id="radar-viewport" role="region" aria-label="خريطة رادار الطقس" data-i18n-aria="radarMapAria">
+              <div class="radar-stage" id="radar-stage">
+                <div class="radar-tiles-base" id="radar-tiles-base"></div>
+                <div class="radar-tiles-overlay" id="radar-tiles-overlay"></div>
+              </div>
+              <div class="radar-pin" id="radar-pin" aria-hidden="true"></div>
+              <div class="radar-zoom-controls">
+                <button type="button" id="radar-zoom-in" aria-label="تكبير الخريطة" data-i18n-aria="zoomIn">+</button>
+                <button type="button" id="radar-zoom-out" aria-label="تصغير الخريطة" data-i18n-aria="zoomOut">−</button>
+                <button type="button" id="radar-recenter" aria-label="العودة للموقع" data-i18n-aria="recenterMap">⌖</button>
+              </div>
+              <div class="radar-legend" aria-hidden="true">
+                <span data-i18n="radarLight">خفيف</span>
+                <i class="legend-bar"></i>
+                <span data-i18n="radarHeavy">غزير</span>
+              </div>
+            </div>
+            <div class="radar-controls">
+              <button type="button" class="radar-play-btn" id="radar-play" aria-label="تشغيل حركة الرادار" data-i18n-aria="radarPlay">▶</button>
+              <input type="range" class="radar-scrubber" id="radar-scrubber" min="0" max="0" value="0" aria-label="الخط الزمني للرادار" data-i18n-aria="radarTimeline">
+              <span class="radar-time" id="radar-time">--:--</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="forecast-section chart-section" aria-labelledby="chart-title">
+          <div class="section-heading chart-header">
+            <div>
+              <p class="eyebrow" data-i18n="weatherTrends">اتجاهات الطقس</p>
+              <h2 id="chart-title" data-i18n="chartTitle">منحنى الطقس التفاعلي</h2>
+            </div>
+            <div class="chart-tabs" role="group" aria-label="مقياس الرسم البياني" data-i18n-aria="chartMetricGroup">
+              <button type="button" class="is-active" data-chart-metric="temperature" data-i18n="chartTemp">الحرارة</button>
+              <button type="button" data-chart-metric="rain" data-i18n="chartRain">الأمطار</button>
+              <button type="button" data-chart-metric="wind" data-i18n="chartWind">الرياح</button>
+              <button type="button" data-chart-metric="uv" data-i18n="chartUv">UV</button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+            <div class="temperature-chart" id="temperature-chart" aria-live="polite">
+              <p class="empty-state" data-i18n="chartEmpty">سيظهر الرسم بعد تحميل البيانات.</p>
+            </div>
           </div>
         </section>
 
